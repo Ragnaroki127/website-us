@@ -311,31 +311,126 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 28px;
+      gap: 42px;
       padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      z-index: 5;
     }
 
     .metric {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
+      cursor: default;
+      padding: 4px 10px;
+      border-radius: 12px;
+      transition: background 0.25s ease;
+    }
+
+    .metric:hover,
+    .metric:focus-within {
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .metric-val {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 600;
       letter-spacing: -0.025em;
       color: #ffffff;
+      font-variant-numeric: tabular-nums;
     }
 
     .metric-lbl {
       font-size: 11px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(245, 245, 247, 0.65);
+      color: rgba(245, 245, 247, 0.68);
+    }
+
+    /* Apple Frosted-Glass Hover Popover */
+    .metric-popover {
+      position: absolute;
+      bottom: calc(100% + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(8px) scale(0.97);
+      width: max-content;
+      max-width: min(360px, 86vw);
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(24, 24, 28, 0.88);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      color: #f5f5f7;
+      text-align: left;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease-apple), transform 0.3s var(--ease-apple);
+      z-index: 40;
+    }
+
+    .metric-popover::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: rgba(24, 24, 28, 0.88);
+    }
+
+    .metric:hover .metric-popover,
+    .metric:focus-within .metric-popover,
+    .metric.open .metric-popover {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .popover-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 247, 0.6);
+      margin-bottom: 10px;
+    }
+
+    .popover-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .popover-chip {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f5f5f7;
+      white-space: nowrap;
+    }
+
+    .popover-duration {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .popover-sub {
+      font-size: 12px;
+      color: rgba(245, 245, 247, 0.68);
     }
 
     /* ===== Three-Column Overview Ribbon ===== */
@@ -1239,27 +1334,26 @@
     <div class="hero-content">
       <div class="hero-eyebrow">Since Summer 2019</div>
       <h1 class="hero-title">LOVE &amp; FRIENDSHIP</h1>
-      <p class="hero-subtitle">Seven years of places we wandered, colors we paused to admire, and the portraits that tell our story.</p>
+      <p class="hero-subtitle">Seven years of places we wandered, colors we paused to admire, and the photos that tell our story.</p>
       <div class="hero-actions">
-        <a href="#journeys" class="btn-apple btn-primary">Explore Journeys</a>
+        <a href="#journeys" class="btn-apple btn-primary">Explore Our Journeys</a>
         <a href="#stories" class="btn-apple btn-glass">Read Our Stories</a>
       </div>
-      <div class="hero-metrics">
-        <div class="metric">
-          <span class="metric-val">6</span>
+      <div class="hero-metrics" id="hero-metrics">
+        <div class="metric" tabindex="0" aria-label="Countries visited">
+          <span class="metric-val" id="stat-countries">—</span>
           <span class="metric-lbl">Countries</span>
+          <div class="metric-popover" id="pop-countries"></div>
         </div>
-        <div class="metric">
-          <span class="metric-val">14</span>
-          <span class="metric-lbl">Journeys</span>
+        <div class="metric" tabindex="0" aria-label="Provinces visited">
+          <span class="metric-val" id="stat-provinces">—</span>
+          <span class="metric-lbl">Provinces</span>
+          <div class="metric-popover" id="pop-provinces"></div>
         </div>
-        <div class="metric">
-          <span class="metric-val">9</span>
-          <span class="metric-lbl">Color Studies</span>
-        </div>
-        <div class="metric">
-          <span class="metric-val">2019 to NOW</span>
-          <span class="metric-lbl">Our Timeline</span>
+        <div class="metric" tabindex="0" aria-label="Days in love">
+          <span class="metric-val" id="stat-days">—</span>
+          <span class="metric-lbl">Days</span>
+          <div class="metric-popover" id="pop-days"></div>
         </div>
       </div>
     </div>
@@ -1771,8 +1865,90 @@
       document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     }
 
+    // ===== 0. Dynamic Hero Stats & Hover Popovers =====
+    const OUR_STATS = {
+      startDate: { year: 2019, month: 7, day: 25 },
+      countries: [
+        'China', 'Japan', 'Australia', 'South Korea', 'Switzerland',
+        'France', 'Austria', 'Monaco', 'Italy', 'Liechtenstein'
+      ],
+      provinces: [
+        'Beijing', 'Yunnan', 'Guangdong', 'Henan', 'Shanxi',
+        'Inner Mongolia', 'Qinghai', 'Shandong', 'Guangxi', 'Shanghai',
+        'Hebei', 'Jiangsu', 'Shaanxi', 'Hunan', 'Gansu',
+        'Heilongjiang', 'Tianjin'
+      ]
+    };
+
+    function computeLoveDuration(start) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const origin = new Date(start.year, start.month - 1, start.day);
+      const totalDays = Math.max(0, Math.floor((today - origin) / 86400000));
+
+      let years = today.getFullYear() - origin.getFullYear();
+      let months = today.getMonth() - origin.getMonth();
+      let days = today.getDate() - origin.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      return { totalDays, years, months, days };
+    }
+
+    function renderHeroStats() {
+      const { totalDays, years, months, days } = computeLoveDuration(OUR_STATS.startDate);
+
+      document.getElementById('stat-countries').textContent = OUR_STATS.countries.length;
+      document.getElementById('stat-provinces').textContent = OUR_STATS.provinces.length;
+      document.getElementById('stat-days').textContent = totalDays.toLocaleString();
+
+      document.getElementById('pop-countries').innerHTML = `
+        <div class="popover-title">Countries Together (${OUR_STATS.countries.length})</div>
+        <div class="popover-chips">
+          ${OUR_STATS.countries.map(c => `<span class="popover-chip">${c}</span>`).join('')}
+        </div>
+      `;
+
+      document.getElementById('pop-provinces').innerHTML = `
+        <div class="popover-title">Provinces in China (${OUR_STATS.provinces.length})</div>
+        <div class="popover-chips">
+          ${OUR_STATS.provinces.map(p => `<span class="popover-chip">${p}</span>`).join('')}
+        </div>
+      `;
+
+      const yLbl = years === 1 ? 'year' : 'years';
+      const mLbl = months === 1 ? 'month' : 'months';
+      const dLbl = days === 1 ? 'day' : 'days';
+      document.getElementById('pop-days').innerHTML = `
+        <div class="popover-title">In Love Since July 25, 2019</div>
+        <div class="popover-duration">${years} ${yLbl} &middot; ${months} ${mLbl} &middot; ${days} ${dLbl}</div>
+        <div class="popover-sub">${totalDays.toLocaleString()} days and counting</div>
+      `;
+
+      // Touch-friendly toggle support
+      document.querySelectorAll('#hero-metrics .metric').forEach(el => {
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          const wasOpen = el.classList.contains('open');
+          document.querySelectorAll('#hero-metrics .metric').forEach(m => m.classList.remove('open'));
+          if (!wasOpen) el.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => {
+        document.querySelectorAll('#hero-metrics .metric').forEach(m => m.classList.remove('open'));
+      });
+    }
+
     // Init
     window.addEventListener('DOMContentLoaded', () => {
+      renderHeroStats();
       renderFootprintMap();
       renderJourneys('all');
       renderColors();
