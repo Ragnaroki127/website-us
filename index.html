@@ -686,14 +686,68 @@
       height: 100%;
       display: block;
       cursor: grab;
+      touch-action: none;
     }
 
     .map-canvas:active {
       cursor: grabbing;
     }
 
-    .map-canvas.flat-mode {
-      cursor: default;
+    .map-zoom-controls {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 12;
+    }
+
+    .zoom-group {
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .zoom-btn {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 500;
+      color: #1d1d1f;
+      transition: background 0.18s ease;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(0, 113, 227, 0.1);
+      color: #0071e3;
+    }
+
+    .zoom-btn + .zoom-btn {
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .zoom-readout {
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      color: #515154;
     }
 
     .map-tooltip {
@@ -1542,27 +1596,25 @@
         <p class="section-lead">Fourteen trips across three continents and more to come.</p>
       </div>
 
-      <!-- Interactive 3D Globe & World Map -->
+      <!-- Interactive 3D Globe -->
       <div class="footprint-card reveal">
         <div class="footprint-top">
           <div class="footprint-title-group">
             <div class="footprint-title">Our World Footprint (2019 to NOW)</div>
-            <div class="footprint-sub" id="map-hint">Drag the globe to explore &middot; Click any pin to jump to that journey</div>
+            <div class="footprint-sub" id="map-hint">Drag to rotate &middot; Scroll or tap +/&minus; to zoom in (zoom into China to see provinces) &middot; Click any pin</div>
           </div>
           <div class="map-controls">
             <div class="region-pills" id="region-pills">
-              <button class="region-pill active" data-lon="116" data-lat="31">Asia</button>
-              <button class="region-pill" data-lon="9" data-lat="46">Europe</button>
-              <button class="region-pill" data-lon="144" data-lat="-25">Australia</button>
-            </div>
-            <div class="segmented" id="map-mode-toggle" role="tablist" aria-label="Map projection">
-              <button class="seg-btn active" data-mode="globe">3D Globe</button>
-              <button class="seg-btn" data-mode="flat">World Map</button>
+              <button class="region-pill active" data-lon="114" data-lat="26" data-zoom="1">World</button>
+              <button class="region-pill" data-lon="106" data-lat="35" data-zoom="2.55">China</button>
+              <button class="region-pill" data-lon="136" data-lat="36" data-zoom="2.7">Japan &amp; Korea</button>
+              <button class="region-pill" data-lon="9" data-lat="46" data-zoom="2.6">Europe</button>
+              <button class="region-pill" data-lon="144" data-lat="-25" data-zoom="2.1">Australia</button>
             </div>
           </div>
         </div>
         <div class="map-stage" id="map-stage">
-          <canvas class="map-canvas" id="world-canvas" aria-label="Interactive world globe of our journeys"></canvas>
+          <canvas class="map-canvas" id="world-canvas" aria-label="Interactive 3D globe of our journeys"></canvas>
           <div class="map-tooltip" id="map-tooltip">
             <img id="tt-img" src="" alt="" />
             <div>
@@ -1571,8 +1623,16 @@
             </div>
           </div>
           <div class="map-legend">
-            <span class="legend-item"><span class="legend-swatch"></span>Visited Countries</span>
+            <span class="legend-item"><span class="legend-swatch"></span><span id="legend-area-lbl">Visited Countries</span></span>
             <span class="legend-item"><span class="legend-dot" style="background:#0071e3;"></span>Journey Stop</span>
+          </div>
+          <div class="map-zoom-controls">
+            <div class="zoom-group">
+              <button class="zoom-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+              <button class="zoom-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">&minus;</button>
+              <button class="zoom-btn" id="zoom-reset" aria-label="Reset zoom" title="Reset view" style="font-size:13px;">&#8634;</button>
+            </div>
+            <div class="zoom-readout" id="zoom-readout">1.0&times;</div>
           </div>
         </div>
       </div>
@@ -1653,6 +1713,7 @@
   <div class="toast" id="toast">Copied HEX</div>
 
   <script src="world-data.js"></script>
+  <script src="china-provinces.js"></script>
   <script>
     const DATA = {"hero": [{"id": "hero-wedding", "tag": "HERO_NEW", "title": "LOVE & FRIENDSHIP", "subtitle": "Haoxin & Yimeng · 2019 to NOW", "place": "Wedding Portrait", "caption": "From our first summer in 2019 to forever.", "uuid": "019FB64D-8365-4512-8DBF-87A07876C3B4", "section": "hero", "origWidth": 5472, "origHeight": 3648, "isoDate": "2026-10-11", "displayDate": "Oct 11, 2026", "year": 2026, "monthYear": "October 2026", "lat": null, "lon": null, "camera": "Canon EOS R6", "lens": "", "aperture": "", "iso": "", "src": "photos/hero-wedding.jpg", "webWidth": 2600, "webHeight": 1733, "aspect": 1.5003, "palette": ["#8BA3CE", "#182D4C", "#42638C", "#D5C4DA", "#141D2D"], "accent": "#42638C"}], "journeys": [{"id": "j-dali", "tag": "J01_Dali_1", "place": "Dali, Yunnan", "subplace": "Erhai Lake", "country": "China", "caption": "Silver clouds gathering over the rocky shores of Erhai Lake.", "uuid": "6F9CC094-D478-41D9-93AF-3FBDE2A924B7", "section": "journeys", "origWidth": 4000, "origHeight": 3000, "isoDate": "2023-05-01", "displayDate": "May 01, 2023", "year": 2023, "monthYear": "May 2023", "lat": 25.7735, "lon": 100.15, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 2.22mm f/2.2", "aperture": "f/2.2", "iso": "ISO 40", "src": "photos/j-dali.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#444A45", "#909A9B", "#C6C9C0", "#656F73", "#232626"], "accent": "#444A45"}, {"id": "j-tokyo", "tag": "J02_Tokyo_1", "place": "Tokyo", "subplace": "Minato · Roppongi", "country": "Japan", "caption": "Tokyo Tower glowing vermilion above a pastel twilight skyline.", "uuid": "707EA0CB-E36E-4E55-AFE9-EE0012A8F390", "section": "journeys", "origWidth": 4032, "origHeight": 3024, "isoDate": "2023-10-06", "displayDate": "Oct 06, 2023", "year": 2023, "monthYear": "October 2023", "lat": 35.6608, "lon": 139.7287, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 125", "src": "photos/j-tokyo.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#A8B1BE", "#E6D7CB", "#848A8F", "#5F6269", "#2E373E"], "accent": "#A8B1BE"}, {"id": "j-osaka", "tag": "J03_KyotoSpr_1", "place": "Osaka & Kansai", "subplace": "Osaka Castle", "country": "Japan", "caption": "White castle eaves framed by emerald pines in spring.", "uuid": "3D34DC12-5D07-4DED-894E-012D5AB3042A", "section": "journeys", "origWidth": 3024, "origHeight": 4032, "isoDate": "2024-04-04", "displayDate": "Apr 04, 2024", "year": 2024, "monthYear": "April 2024", "lat": 34.6853, "lon": 135.5318, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 32", "src": "photos/j-osaka.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#CCD8DF", "#545637", "#252916", "#ABB9C4", "#797C6C"], "accent": "#CCD8DF"}, {"id": "j-datong", "tag": "J04_Datong_1", "place": "Datong, Shanxi", "subplace": "Pingcheng Ancient City", "country": "China", "caption": "Centuries-old curved roof ridges cutting into an electric blue sky.", "uuid": "E2CF1679-F751-4533-9ADF-B375977F5A50", "section": "journeys", "origWidth": 4032, "origHeight": 3024, "isoDate": "2024-06-08", "displayDate": "Jun 08, 2024", "year": 2024, "monthYear": "June 2024", "lat": 40.0856, "lon": 113.3027, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 640", "src": "photos/j-datong.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#004DE5", "#0347D6", "#242831", "#787065", "#D4BF9A"], "accent": "#004DE5"}, {"id": "j-mongolia", "tag": "J05_Mongolia_1", "place": "Inner Mongolia", "subplace": "Hohhot Grasslands", "country": "China", "caption": "Arms wide open atop the rolling emerald steppe.", "uuid": "FF9617B6-3CB4-4C1D-BC1B-65C140FF2EE5", "section": "journeys", "origWidth": 6048, "origHeight": 4032, "isoDate": "2024-08-18", "displayDate": "Aug 18, 2024", "year": 2024, "monthYear": "August 2024", "lat": 41.0697, "lon": 111.8215, "camera": "NIKON Z f", "lens": "NIKKOR Z 24-120mm f/4 S", "aperture": "f/4.0", "iso": "ISO 100", "src": "photos/j-mongolia.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#8A8C70", "#696F4D", "#CEDCEF", "#A9A8A5", "#252727"], "accent": "#8A8C70"}, {"id": "j-sydney", "tag": "SYD_4", "place": "Sydney", "subplace": "Sydney Harbour", "country": "Australia", "caption": "The Opera House sails catching late-afternoon gold.", "uuid": "6C447857-3E02-4FF4-96FF-E04E31091880", "section": "journeys", "origWidth": 6048, "origHeight": 4032, "isoDate": "2024-09-30", "displayDate": "Sep 30, 2024", "year": 2024, "monthYear": "September 2024", "lat": -33.8569, "lon": 151.2153, "camera": "NIKON Z f", "lens": "NIKKOR Z 24-120mm f/4 S", "aperture": "f/5.6", "iso": "ISO 100", "src": "photos/j-sydney.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#2B2D31", "#E0E0DA", "#5E6878", "#C3BDB4", "#929598"], "accent": "#2B2D31"}, {"id": "j-whitsundays", "tag": "J07_Whitsunday_2", "place": "Whitsundays", "subplace": "Great Barrier Reef", "country": "Australia", "caption": "Where shallow turquoise coral meets the deep Pacific.", "uuid": "A339CD31-0A94-4FC8-8991-5081BD674520", "section": "journeys", "origWidth": 4032, "origHeight": 3024, "isoDate": "2024-10-03", "displayDate": "Oct 03, 2024", "year": 2024, "monthYear": "October 2024", "lat": -19.7452, "lon": 149.1828, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 80", "src": "photos/j-whitsundays.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#094B6E", "#295E8E", "#6196CB", "#376EAB", "#9DC0DE"], "accent": "#094B6E"}, {"id": "j-hokkaido", "tag": "J09_Hokkaido_2", "place": "Hokkaido", "subplace": "Biei · Shirahige Falls", "country": "Japan", "caption": "Glacial blue waters tumbling through fresh June greenery.", "uuid": "5977026C-BBD0-4ADA-ADBA-FEC519667BD9", "section": "journeys", "origWidth": 3024, "origHeight": 4032, "isoDate": "2025-06-02", "displayDate": "Jun 02, 2025", "year": 2025, "monthYear": "June 2025", "lat": 43.4748, "lon": 142.6388, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 100", "src": "photos/j-hokkaido.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#5B603E", "#828645", "#32372B", "#CEC9C2", "#949691"], "accent": "#5B603E"}, {"id": "j-swiss", "tag": "J11_SwissAlps_2", "place": "Swiss Alps", "subplace": "Kleine Scheidegg", "country": "Switzerland", "caption": "Snow-dusted peaks reflected calmly in an alpine tarn.", "uuid": "4976BF37-3B16-4B50-8622-ECB51B247071", "section": "journeys", "origWidth": 4032, "origHeight": 3024, "isoDate": "2025-10-01", "displayDate": "Oct 01, 2025", "year": 2025, "monthYear": "October 2025", "lat": 46.5874, "lon": 7.9605, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 80", "src": "photos/j-swiss.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#4E738A", "#69654D", "#809195", "#282D21", "#B5C0C6"], "accent": "#4E738A"}, {"id": "j-provence", "tag": "PROV_1", "place": "Provence", "subplace": "Avignon · Rhône River", "country": "France", "caption": "Palais des Papes mirrored in still autumn waters.", "uuid": "62763D76-EBD1-48FD-9BC1-C8F06411BE13", "section": "journeys", "origWidth": 4032, "origHeight": 3024, "isoDate": "2025-10-03", "displayDate": "Oct 03, 2025", "year": 2025, "monthYear": "October 2025", "lat": 43.9528, "lon": 4.8003, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 32", "src": "photos/j-provence.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#C1D3E0", "#585846", "#B0BBB8", "#2A301E", "#8D8673"], "accent": "#C1D3E0"}, {"id": "j-wakayama", "tag": "J13_Wakayama_1", "place": "Wakayama", "subplace": "Nachisan · Kumano Kodo", "country": "Japan", "caption": "Seiganto-ji Pagoda standing beside Nachi Falls in sakura bloom.", "uuid": "2CF118D9-7CC6-42FE-86AC-33A71A78539D", "section": "journeys", "origWidth": 3024, "origHeight": 4032, "isoDate": "2026-04-07", "displayDate": "Apr 07, 2026", "year": 2026, "monthYear": "April 2026", "lat": 33.6692, "lon": 135.8946, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 32", "src": "photos/j-wakayama.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#B3C6D8", "#59413A", "#372420", "#545D5C", "#977B73"], "accent": "#B3C6D8"}, {"id": "j-qinghai", "tag": "J14_Qinghai_2", "place": "Qinghai Plateau", "subplace": "Huangnan · Jainca", "country": "China", "caption": "Red-earth canyons stretching beneath high plateau clouds.", "uuid": "683F0795-2ACC-41EE-831A-AC6694645499", "section": "journeys", "origWidth": 4032, "origHeight": 3024, "isoDate": "2026-06-18", "displayDate": "Jun 18, 2026", "year": 2026, "monthYear": "June 2026", "lat": 36.103, "lon": 101.7797, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 32", "src": "photos/j-qinghai.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#608BB7", "#776668", "#ACBECE", "#9C949D", "#3D3743"], "accent": "#608BB7"}, {"id": "j-jeju", "tag": "JEJU_3", "place": "Jeju Island", "subplace": "Seogwipo", "country": "South Korea", "caption": "Volcanic basalt cliffs and twin waterfalls plunging into jade.", "uuid": "E846F476-536B-4CD1-B055-9273B4CB1534", "section": "journeys", "origWidth": 4032, "origHeight": 3024, "isoDate": "2026-10-03", "displayDate": "Oct 03, 2026", "year": 2026, "monthYear": "October 2026", "lat": 33.2436, "lon": 126.5608, "camera": "iPhone 18 Pro Max", "lens": "iPhone 18 Pro Max back camera 16.891mm f/2.8", "aperture": "f/2.8", "iso": "ISO 32", "src": "photos/j-jeju.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#192833", "#2F3F43", "#B7BF8D", "#515E5C", "#7F8871"], "accent": "#192833"}, {"id": "j-kyoto-aut", "tag": "J16_KyotoAut_1", "place": "Kyoto", "subplace": "Higashiyama", "country": "Japan", "caption": "Blazing autumn maples framing a quiet timber sanctuary.", "uuid": "0511C684-2A07-438F-B2B7-6139A0CE4B99", "section": "journeys", "origWidth": 4032, "origHeight": 3024, "isoDate": "2026-12-05", "displayDate": "Dec 05, 2026", "year": 2026, "monthYear": "December 2026", "lat": 35.001, "lon": 135.7799, "camera": "iPhone 18 Pro Max", "lens": "iPhone 18 Pro Max back triple camera 6.93mm f/1.8", "aperture": "f/1.8", "iso": "ISO 100", "src": "photos/j-kyoto-aut.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#CE442C", "#5D3B35", "#7E5D55", "#371A1E", "#AC9277"], "accent": "#CE442C"}], "colors": [{"id": "c-scarlet", "tag": "C_CRI_1", "colorName": "Scarlet Lacquer", "colorFamily": "Crimson", "place": "Beijing", "caption": "Pure gloss vermilion catching soft courtyard light.", "uuid": "FD5E9C6A-661B-49FD-9231-17362AB43562", "section": "colors", "origWidth": 3024, "origHeight": 4032, "isoDate": "2024-05-25", "displayDate": "May 25, 2024", "year": 2024, "monthYear": "May 2024", "lat": 39.9926, "lon": 116.3385, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back dual camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 100", "src": "photos/c-scarlet.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#BD0C26", "#7D776E", "#504234", "#EA4459", "#A9ABA5"], "accent": "#BD0C26"}, {"id": "c-ginkgo", "tag": "C_AMB_1", "colorName": "Ginkgo Gold", "colorFamily": "Amber", "place": "Beijing", "caption": "Drenched in the luminous amber of November ginkgo leaves.", "uuid": "B015F61F-DB8B-4DD1-83B1-7499536AD186", "section": "colors", "origWidth": 4032, "origHeight": 6048, "isoDate": "2024-11-02", "displayDate": "Nov 02, 2024", "year": 2024, "monthYear": "November 2024", "lat": 39.9197, "lon": 116.3404, "camera": "NIKON Z f", "lens": "0.0 mm f/0.0", "aperture": "f/1.4", "iso": "ISO 100", "src": "photos/c-ginkgo.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#DCB139", "#9D7849", "#745631", "#2E261A", "#F0E5C7"], "accent": "#DCB139"}, {"id": "c-rapeseed", "tag": "C_GOL_2", "colorName": "Canola Sun", "colorFamily": "Yellow", "place": "Spring Field", "caption": "Standing amidst an endless sea of sunlit yellow blossoms.", "uuid": "C723B2BD-2366-4B04-855A-8B58E1B31581", "section": "colors", "origWidth": 6048, "origHeight": 4032, "isoDate": "2026-04-26", "displayDate": "Apr 26, 2026", "year": 2026, "monthYear": "April 2026", "lat": null, "lon": null, "camera": "NIKON Z f", "lens": "Viltrox AF 85mm f/2.0 Z", "aperture": "f/2.8", "iso": "ISO 100", "src": "photos/c-rapeseed.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#BABC3A", "#859733", "#3D4F26", "#657755", "#C1CAD6"], "accent": "#BABC3A"}, {"id": "c-bamboo", "tag": "C_EME_2", "colorName": "Arashiyama Jade", "colorFamily": "Emerald", "place": "Kyoto, Japan", "caption": "Towering bamboo stalks filtering light into tranquil green.", "uuid": "7DC9988E-55EC-474A-9F5E-233C3ED5F363", "section": "colors", "origWidth": 3936, "origHeight": 2624, "isoDate": "2024-04-06", "displayDate": "Apr 06, 2024", "year": 2024, "monthYear": "April 2024", "lat": null, "lon": null, "camera": "NIKON Z 6_2", "lens": "NIKKOR Z 24-70mm f/4 S", "aperture": "f/8.0", "iso": "ISO 800", "src": "photos/c-bamboo.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#2B3A28", "#1D251C", "#486939", "#11150F", "#ACC69B"], "accent": "#2B3A28"}, {"id": "c-meadow", "tag": "C_EME_3", "colorName": "Pastoral Red & Green", "colorFamily": "Contrast", "place": "Hokkaido, Japan", "caption": "A lone crimson barn anchored in a boundless emerald plain.", "uuid": "41BEFAC6-AC03-4E32-959F-569D973E6673", "section": "colors", "origWidth": 6048, "origHeight": 4032, "isoDate": "2025-06-04", "displayDate": "Jun 04, 2025", "year": 2025, "monthYear": "June 2025", "lat": null, "lon": null, "camera": "NIKON Z f", "lens": "NIKKOR Z 24-120mm f/4 S", "aperture": "f/5.6", "iso": "ISO 100", "src": "photos/c-meadow.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#365523", "#BCC8DB", "#C8D3E7", "#AEBDD2", "#526F3F"], "accent": "#365523"}, {"id": "c-skyline", "tag": "C_CER_1", "colorName": "Zenith Cerulean", "colorFamily": "Cerulean", "place": "Beijing", "caption": "Architectural geometry rising sharply into summer clouds.", "uuid": "FB7733F4-1DEC-4245-9830-67E367E0FC38", "section": "colors", "origWidth": 3024, "origHeight": 4032, "isoDate": "2024-06-14", "displayDate": "Jun 14, 2024", "year": 2024, "monthYear": "June 2024", "lat": 40.0499, "lon": 116.3166, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 64", "src": "photos/c-skyline.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#396E92", "#4F383E", "#787D8F", "#9FA5B5", "#E0DCDE"], "accent": "#396E92"}, {"id": "c-riviera", "tag": "C_COB_2", "colorName": "Riviera Cobalt", "colorFamily": "Cobalt", "place": "Antibes, France", "caption": "A single white sail drifting across Mediterranean blue.", "uuid": "7BC6FA19-1CDD-4DF3-BD1C-999BC308E8B2", "section": "colors", "origWidth": 4032, "origHeight": 6048, "isoDate": "2025-10-05", "displayDate": "Oct 05, 2025", "year": 2025, "monthYear": "October 2025", "lat": null, "lon": null, "camera": "NIKON Z f", "lens": "NIKKOR Z 24-120mm f/4 S", "aperture": "f/8.0", "iso": "ISO 100", "src": "photos/c-riviera.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#355172", "#82A5C9", "#708AAB", "#A7BCCC", "#3F2E1B"], "accent": "#355172"}, {"id": "c-bluehour", "tag": "J14_Qinghai_1", "colorName": "Twilight & Tungsten", "colorFamily": "Indigo", "place": "Qinghai", "caption": "Warm amber bedside glow set against deep plateau dusk.", "uuid": "FCA5C0FB-2731-4259-A831-62F2B0F9F2E6", "section": "colors", "origWidth": 4032, "origHeight": 3024, "isoDate": "2026-06-19", "displayDate": "Jun 19, 2026", "year": 2026, "monthYear": "June 2026", "lat": 35.8589, "lon": 101.9567, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 320", "src": "photos/c-bluehour.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#0270BA", "#0091E5", "#252522", "#D5BB7A", "#767F7D"], "accent": "#0270BA"}, {"id": "c-sakura", "tag": "C_COB_3", "colorName": "Blossom on Azure", "colorFamily": "Rose", "place": "Beijing", "caption": "Delicate spring petals suspended against cloudless sky.", "uuid": "E4285D6F-FCD5-4B4F-A215-9FF12CBAFA0A", "section": "colors", "origWidth": 3024, "origHeight": 4032, "isoDate": "2024-03-31", "displayDate": "Mar 31, 2024", "year": 2024, "monthYear": "March 2024", "lat": 39.967, "lon": 116.3539, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 64", "src": "photos/c-sakura.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#5479A7", "#5981B3", "#541D23", "#774C59", "#DC73A4"], "accent": "#5479A7"}], "stories": [{"id": "s-2019", "tag": "S2019_1", "chapter": "2019 · The First Autumn", "place": "Where It Began", "caption": "The season our paths crossed and everything felt bright.", "uuid": "96478B2C-DBB3-4777-92E3-6753940971F1", "section": "stories", "origWidth": 4224, "origHeight": 5632, "isoDate": "2019-09-14", "displayDate": "Sep 14, 2019", "year": 2019, "monthYear": "September 2019", "lat": null, "lon": null, "camera": "EML-AL00", "lens": "", "aperture": "f/2.0", "iso": "ISO 80", "src": "photos/s-2019.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#18253F", "#23B095", "#5C5A58", "#413D37", "#C7A496"], "accent": "#18253F"}, {"id": "s-2020", "tag": "S2020_1", "chapter": "2020 · Winter Wishes", "place": "Beijing", "caption": "A small blue cake, warm smiles, and our first new year.", "uuid": "D171E0FC-8B96-4997-93A1-60AF3DA648E3", "section": "stories", "origWidth": 3024, "origHeight": 4032, "isoDate": "2020-01-04", "displayDate": "Jan 04, 2020", "year": 2020, "monthYear": "January 2020", "lat": 39.9922, "lon": 116.3336, "camera": "iPhone 11", "lens": "iPhone 11 back dual wide camera 4.25mm f/1.8", "aperture": "f/1.8", "iso": "ISO 125", "src": "photos/s-2020.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#A4A08E", "#978068", "#CBC8BF", "#19181D", "#5E4C43"], "accent": "#A4A08E"}, {"id": "s-2021", "tag": "S2021_2", "chapter": "2021 · Playful Frames", "place": "Studio Portrait", "caption": "Vintage silhouettes and effortless laughter between takes.", "uuid": "BCA6D27B-293D-443F-B529-3442D5F3E8EE", "section": "stories", "origWidth": 4312, "origHeight": 3744, "isoDate": "2021-03-20", "displayDate": "Mar 20, 2021", "year": 2021, "monthYear": "March 2021", "lat": null, "lon": null, "camera": "Canon EOS 5D Mark II", "lens": "EF50mm f/1.8 STM", "aperture": "f/4.5", "iso": "ISO 400", "src": "photos/s-2021.jpg", "webWidth": 2000, "webHeight": 1737, "aspect": 1.1514, "palette": ["#CBAF9B", "#F2DECE", "#E1C6B4", "#1D282D", "#9C796C"], "accent": "#CBAF9B"}, {"id": "s-2022", "tag": "S2022_2", "chapter": "2022 · Crimson Theatre", "place": "Studio Portrait", "caption": "Stepping into a storybook stage dressed in velvet red.", "uuid": "A71B3F9B-BCC5-472B-9091-01C3757E2356", "section": "stories", "origWidth": 4000, "origHeight": 6000, "isoDate": "2022-11-01", "displayDate": "Nov 01, 2022", "year": 2022, "monthYear": "November 2022", "lat": null, "lon": null, "camera": "Canon EOS 5D Mark IV", "lens": "Canon EF 24-105mm f/4L IS II USM", "aperture": "f/6.3", "iso": "ISO 125", "src": "photos/s-2022.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#6E2320", "#3E1815", "#978B81", "#925549", "#5A6661"], "accent": "#6E2320"}, {"id": "s-2023-grad", "tag": "S2023_3", "chapter": "2023 · Tsinghua Road", "place": "Beijing", "caption": "Purple graduation gowns beneath the sign of Tsinghua Lu.", "uuid": "7FF208EE-13C2-4E53-80E2-FC7AB8552386", "section": "stories", "origWidth": 6336, "origHeight": 9504, "isoDate": "2023-06-03", "displayDate": "Jun 03, 2023", "year": 2023, "monthYear": "June 2023", "lat": null, "lon": null, "camera": "ILCE-7RM4A", "lens": "FE 24-70mm F2.8 GM II", "aperture": "f/2.8", "iso": "ISO 100", "src": "photos/s-2023-grad.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#393059", "#776D94", "#586B4C", "#A9A397", "#D8D4D5"], "accent": "#393059"}, {"id": "s-2023-close", "tag": "S2023_1", "chapter": "2023 · Quiet Closeness", "place": "Studio Portrait", "caption": "An unhurried moment caught in soft natural light.", "uuid": "33DB31CD-663D-4874-B47A-B6B62C02F43F", "section": "stories", "origWidth": 4285, "origHeight": 6428, "isoDate": "2023-07-21", "displayDate": "Jul 21, 2023", "year": 2023, "monthYear": "July 2023", "lat": null, "lon": null, "camera": "", "lens": "", "aperture": "", "iso": "", "src": "photos/s-2023-close.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#C6BEA8", "#272120", "#CED9D6", "#AA9B84", "#705D4E"], "accent": "#C6BEA8"}, {"id": "s-2024-denim", "tag": "S2024_2", "chapter": "2024 · Denim & Scarlet", "place": "Studio Portrait", "caption": "Bold colors, matching indigo, and pure joyful energy.", "uuid": "8647F029-E4D7-4C23-A0E5-8E5BB8652EF6", "section": "stories", "origWidth": 8018, "origHeight": 5345, "isoDate": "2024-03-30", "displayDate": "Mar 30, 2024", "year": 2024, "monthYear": "March 2024", "lat": null, "lon": null, "camera": "NIKON D850", "lens": "Nikon AF-S NIKKOR 24-70mm f/2.8E ED VR", "aperture": "f/6.3", "iso": "ISO 100", "src": "photos/s-2024-denim.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#AE0628", "#8C0315", "#394A76", "#211723", "#D8A89A"], "accent": "#AE0628"}, {"id": "s-2024-kyoto", "tag": "STRV_4", "chapter": "2024 · Beneath the Sakura", "place": "Kyoto, Japan", "caption": "Morning sunlight filtering through Kyoto cherry blossoms.", "uuid": "2F001134-14C7-43AA-832A-C75021FB597F", "section": "stories", "origWidth": 4032, "origHeight": 3024, "isoDate": "2024-04-05", "displayDate": "Apr 05, 2024", "year": 2024, "monthYear": "April 2024", "lat": 35.0001, "lon": 135.787, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back dual wide camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 80", "src": "photos/s-2024-kyoto.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#BEB19E", "#8D8374", "#F7FBFB", "#3D4550", "#DEE1D8"], "accent": "#BEB19E"}, {"id": "s-2024-bondi", "tag": "STRV_2", "chapter": "2024 · Edge of the Pacific", "place": "Bondi Beach, Australia", "caption": "Ocean breeze and coastal cliffs half a world away.", "uuid": "CE9F20E1-CEE5-4EAC-B1E3-41BA0F4AE85A", "section": "stories", "origWidth": 4032, "origHeight": 6048, "isoDate": "2024-09-29", "displayDate": "Sep 29, 2024", "year": 2024, "monthYear": "September 2024", "lat": -33.8913, "lon": 151.2739, "camera": "NIKON Z f", "lens": "NIKKOR Z 24-120mm f/4 S", "aperture": "f/8.0", "iso": "ISO 400", "src": "photos/s-2024-bondi.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#8B886E", "#DFE7EF", "#A3ABAC", "#BACBD2", "#47433A"], "accent": "#8B886E"}, {"id": "s-2025-dusk", "tag": "S2025_2", "chapter": "2025 · Twilight Horizon", "place": "Studio Portrait", "caption": "Warm coats, gentle smiles, looking forward together.", "uuid": "83F230E7-E082-4149-B07A-F3ADDEE1E9F6", "section": "stories", "origWidth": 6720, "origHeight": 4480, "isoDate": "2025-12-27", "displayDate": "Dec 27, 2025", "year": 2025, "monthYear": "December 2025", "lat": null, "lon": null, "camera": "Canon EOS 5D Mark IV", "lens": "Canon EF 24-105mm f/4L IS II USM", "aperture": "f/5.6", "iso": "ISO 500", "src": "photos/s-2025-dusk.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#674D55", "#393846", "#D4A999", "#A97A6B", "#181617"], "accent": "#674D55"}, {"id": "s-2026-meadow", "tag": "HERO_3", "chapter": "2026 · Sunlit Meadow", "place": "Wedding Portrait", "caption": "Hand in hand across green hills on our wedding shoot.", "uuid": "677B8339-1044-4E59-92BA-6CEF87018C6E", "section": "stories", "origWidth": 5472, "origHeight": 3648, "isoDate": "2026-10-11", "displayDate": "Oct 11, 2026", "year": 2026, "monthYear": "October 2026", "lat": null, "lon": null, "camera": "Canon EOS R6", "lens": "Canon EF 24-70mm f/2.8L II USM", "aperture": "f/4.0", "iso": "ISO 200", "src": "photos/s-2026-meadow.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#728843", "#1F2F14", "#A59A81", "#C8BDB5", "#EEEDEC"], "accent": "#728843"}, {"id": "s-2026-gold", "tag": "HERO_4", "chapter": "2026 · Golden Chapter", "place": "Wedding Portrait", "caption": "Radiant amber light marking the start of our forever.", "uuid": "5ADD2989-8B98-418C-9662-D6F0A3F7DCE1", "section": "stories", "origWidth": 5472, "origHeight": 3648, "isoDate": "2026-09-20", "displayDate": "Sep 20, 2026", "year": 2026, "monthYear": "September 2026", "lat": null, "lon": null, "camera": "Canon EOS R6", "lens": "Sigma 85mm F1.4 DG HSM | A (Canon EF)", "aperture": "f/2.0", "iso": "ISO 200", "src": "photos/s-2026-gold.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#EA9317", "#D87A13", "#E4D5D0", "#A96330", "#171617"], "accent": "#EA9317"}]};
 
@@ -1687,7 +1748,7 @@
       return `${Math.abs(lat).toFixed(2)}°${ns}, ${Math.abs(lon).toFixed(2)}°${ew}`;
     }
 
-    // ===== 1. Render Real Interactive 3D Globe & Flat World Map =====
+    // ===== 1. Render Real Interactive Zoomable 3D Globe with China Provinces =====
     function renderFootprintMap() {
       const stage = document.getElementById('map-stage');
       const canvas = document.getElementById('world-canvas');
@@ -1697,16 +1758,22 @@
       const ttPlace = document.getElementById('tt-place');
       const ttMeta = document.getElementById('tt-meta');
       const regionPills = document.getElementById('region-pills');
-      const mapHint = document.getElementById('map-hint');
+      const zoomReadout = document.getElementById('zoom-readout');
+      const legendAreaLbl = document.getElementById('legend-area-lbl');
       const countries = window.WORLD_GEO || [];
+      const cnProvinces = window.CHINA_PROVINCES || [];
       const stops = DATA.journeys.filter(j => j.lat != null && j.lon != null);
 
       const DEG = Math.PI / 180;
-      let mode = 'globe'; // 'globe' | 'flat'
-      let rotLon = 114;   // degrees (starts centered over East Asia & Australia!)
-      let rotLat = 26;    // degrees
+      const MIN_ZOOM = 1.0;
+      const MAX_ZOOM = 4.2;
+
+      let rotLon = 114;
+      let rotLat = 26;
+      let zoom = 1.0;
       let targetLon = null;
       let targetLat = null;
+      let targetZoom = null;
       let isDragging = false;
       let dragMoved = false;
       let lastX = 0, lastY = 0;
@@ -1716,6 +1783,19 @@
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let W = 0, H = 0;
 
+      // Support ?globe=china query param for quick inspection / deep-linking
+      if (new URLSearchParams(window.location.search).get('globe') === 'china') {
+        rotLon = 106; rotLat = 35; zoom = 2.55; autoSpin = false;
+      }
+
+      function getGlobeGeom() {
+        const cx = W * 0.5;
+        const cy = H * 0.505;
+        const baseR = Math.min(W, H) * 0.445;
+        const R = baseR * zoom;
+        return { cx, cy, R, baseR };
+      }
+
       function resize() {
         const rect = stage.getBoundingClientRect();
         W = Math.max(300, rect.width);
@@ -1724,10 +1804,10 @@
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        draw();
+        drawGlobe();
       }
 
-      // 3D Orthographic projection (globe)
+      // 3D Orthographic projection
       function projGlobe(lon, lat, cx, cy, R) {
         const lam = (lon - rotLon) * DEG;
         const phi = lat * DEG;
@@ -1741,21 +1821,6 @@
         const x = cx + R * cosPhi * Math.sin(lam);
         const y = cy - R * (cosPhi0 * sinPhi - sinPhi0 * cosPhi * cosLam);
         return { x, y, z, visible: z >= 0 };
-      }
-
-      // Clean World Map projection (natural equirectangular centered neatly at 40°E so Europe, Asia & Australia are unified!)
-      function projFlat(lon, lat) {
-        // Shift longitude around centerLon = 50°E so Eurasia + Australia + Americas stay clean
-        let dl = lon - 45;
-        if (dl > 180) dl -= 360;
-        if (dl < -180) dl += 360;
-        const padX = 24, padY = 18;
-        const usableW = W - padX * 2;
-        const usableH = H - padY * 2;
-        // Map lon [-180..180] and lat [80..-58]
-        const x = padX + ((dl + 180) / 360) * usableW;
-        const y = padY + ((80 - lat) / (80 - (-58))) * usableH;
-        return { x, y, z: 1, visible: true };
       }
 
       // Great-circle slerp between two lat/lon points
@@ -1789,20 +1854,59 @@
         return out;
       }
 
+      function drawRingsOnGlobe(rings, cx, cy, R, fillStyle, strokeStyle, lineWidth) {
+        ctx.fillStyle = fillStyle;
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        for (const ring of rings) {
+          let hasFront = false;
+          const proj = new Array(ring.length);
+          for (let i = 0; i < ring.length; i++) {
+            const pt = projGlobe(ring[i][0], ring[i][1], cx, cy, R);
+            if (pt.z > 0) hasFront = true;
+            proj[i] = pt;
+          }
+          if (!hasFront) continue;
+
+          ctx.beginPath();
+          for (let i = 0; i < proj.length; i++) {
+            let { x, y, z } = proj[i];
+            if (z < 0) {
+              const dx = x - cx, dy = y - cy;
+              const d = Math.hypot(dx, dy) || 1;
+              x = cx + (dx / d) * R;
+              y = cy + (dy / d) * R;
+            }
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
       function drawGlobe() {
         ctx.clearRect(0, 0, W, H);
-        const cx = W * 0.5;
-        const cy = H * 0.505;
-        const R = Math.min(W, H) * 0.445;
+        const { cx, cy, R } = getGlobeGeom();
+        zoomReadout.textContent = `${zoom.toFixed(1)}×`;
 
-        // Soft drop shadow beneath globe
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy + 10, R * 1.01, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(15, 40, 80, 0.14)';
-        ctx.filter = 'blur(16px)';
-        ctx.fill();
-        ctx.restore();
+        // Determine China province detail visibility based on zoom + China facing camera
+        const cnCenter = projGlobe(105, 35, cx, cy, R);
+        const chinaInView = cnCenter.z > 0.28;
+        const provAlpha = chinaInView ? Math.max(0, Math.min(1, (zoom - 1.35) / 0.65)) : 0;
+        legendAreaLbl.textContent = provAlpha > 0.45 ? 'Visited Provinces & Countries' : 'Visited Countries';
+
+        // Soft drop shadow beneath globe (when globe fits inside stage)
+        if (zoom < 1.6) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy + 10, R * 1.01, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(15, 40, 80, ${(0.14 * Math.max(0, 1 - (zoom - 1) * 1.5)).toFixed(3)})`;
+          ctx.filter = 'blur(16px)';
+          ctx.fill();
+          ctx.restore();
+        }
 
         // Ocean sphere with Apple-Maps 3D specular lighting
         const oceanGrad = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.32, R * 0.06, cx, cy, R);
@@ -1821,7 +1925,9 @@
         // Subtle graticule lines on sphere
         ctx.strokeStyle = 'rgba(20, 58, 108, 0.10)';
         ctx.lineWidth = 0.75;
-        for (let lat = -60; lat <= 60; lat += 30) {
+        const latStep = zoom > 2.2 ? 15 : 30;
+        const lonStep = zoom > 2.2 ? 15 : 30;
+        for (let lat = -60; lat <= 60; lat += latStep) {
           ctx.beginPath();
           let started = false;
           for (let lon = -180; lon <= 180; lon += 4) {
@@ -1833,7 +1939,7 @@
           }
           ctx.stroke();
         }
-        for (let lon = -180; lon < 180; lon += 30) {
+        for (let lon = -180; lon < 180; lon += lonStep) {
           ctx.beginPath();
           let started = false;
           for (let lat = -85; lat <= 85; lat += 4) {
@@ -1846,39 +1952,65 @@
           ctx.stroke();
         }
 
-        // Draw real country polygons clipped cleanly at horizon
+        // Draw world country polygons (fade China's flat blue out smoothly as provinces take over)
         for (const c of countries) {
           const isVisited = !!c.v;
-          ctx.fillStyle = isVisited ? 'rgba(0, 113, 227, 0.34)' : '#ffffff';
-          ctx.strokeStyle = isVisited ? 'rgba(0, 113, 227, 0.82)' : 'rgba(98, 118, 144, 0.42)';
-          ctx.lineWidth = isVisited ? 1.15 : 0.7;
-
-          for (const ring of c.p) {
-            let hasFront = false;
-            const proj = new Array(ring.length);
-            for (let i = 0; i < ring.length; i++) {
-              const pt = projGlobe(ring[i][0], ring[i][1], cx, cy, R);
-              if (pt.z > 0) hasFront = true;
-              proj[i] = pt;
-            }
-            if (!hasFront) continue;
-
-            ctx.beginPath();
-            for (let i = 0; i < proj.length; i++) {
-              let { x, y, z } = proj[i];
-              if (z < 0) {
-                const dx = x - cx, dy = y - cy;
-                const d = Math.hypot(dx, dy) || 1;
-                x = cx + (dx / d) * R;
-                y = cy + (dy / d) * R;
-              }
-              if (i === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
+          const isChina = c.n === 'China';
+          let fill = isVisited ? 'rgba(0, 113, 227, 0.34)' : '#ffffff';
+          let stroke = isVisited ? 'rgba(0, 113, 227, 0.82)' : 'rgba(98, 118, 144, 0.42)';
+          if (isChina && provAlpha > 0) {
+            const blueA = 0.34 * (1 - provAlpha);
+            fill = blueA > 0.02 ? `rgba(0, 113, 227, ${blueA.toFixed(3)})` : '#ffffff';
+            stroke = `rgba(0, 113, 227, ${(0.82 * (1 - provAlpha * 0.4)).toFixed(3)})`;
           }
+          drawRingsOnGlobe(c.p, cx, cy, R, fill, stroke, isVisited ? 1.15 : 0.7);
+        }
+
+        // Draw real Chinese Provinces when zoomed into China!
+        if (provAlpha > 0.01 && cnProvinces.length) {
+          ctx.save();
+          ctx.globalAlpha = provAlpha;
+          for (const pr of cnProvinces) {
+            const isVis = !!pr.v;
+            const fill = isVis ? 'rgba(0, 113, 227, 0.36)' : '#fbfcfe';
+            const stroke = isVis ? 'rgba(0, 113, 227, 0.82)' : 'rgba(110, 128, 152, 0.52)';
+            drawRingsOnGlobe(pr.p, cx, cy, R, fill, stroke, isVis ? 1.05 : 0.72);
+          }
+
+          // Crisp province labels with automatic collision avoidance when zoomed in
+          const labelAlpha = Math.max(0, Math.min(1, (zoom - 1.75) / 0.55));
+          if (labelAlpha > 0.02) {
+            ctx.globalAlpha = provAlpha * labelAlpha;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const fontSize = Math.round(Math.max(8.5, Math.min(11.5, 6.2 + zoom * 1.45)));
+            const placedBoxes = [];
+            // Prioritize visited provinces first (and Beijing/Shanghai before nearby provinces)
+            const priority = (pr) => (pr.v ? 10 : 0) + (pr.n === 'Beijing' || pr.n === 'Shanghai' ? 5 : 0);
+            const ordered = [...cnProvinces].sort((a, b) => priority(b) - priority(a));
+            for (const pr of ordered) {
+              if (!pr.c) continue;
+              const p = projGlobe(pr.c[0], pr.c[1], cx, cy, R);
+              if (p.z <= 0.15) continue;
+              if (p.x < 12 || p.x > W - 12 || p.y < 12 || p.y > H - 12) continue;
+              if (!pr.v && zoom < 2.65) continue;
+              ctx.font = pr.v
+                ? `600 ${fontSize}px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif`
+                : `500 ${fontSize - 1}px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif`;
+              const tw = ctx.measureText(pr.n).width + 6;
+              const th = fontSize + 3;
+              const box = { x0: p.x - tw / 2, x1: p.x + tw / 2, y0: p.y - th / 2, y1: p.y + th / 2 };
+              const collides = placedBoxes.some(b => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
+              if (collides) continue;
+              placedBoxes.push(box);
+              ctx.lineWidth = 2.6;
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+              ctx.strokeText(pr.n, p.x, p.y);
+              ctx.fillStyle = pr.v ? '#0b3d7a' : 'rgba(72, 82, 96, 0.72)';
+              ctx.fillText(pr.n, p.x, p.y);
+            }
+          }
+          ctx.restore();
         }
 
         // Draw 3D great-circle travel arcs between chronological stops
@@ -1907,16 +2039,17 @@
         for (const s of stops) {
           const p = projGlobe(s.lon, s.lat, cx, cy, R);
           if (p.z <= 0.03) continue;
+          if (p.x < -16 || p.x > W + 16 || p.y < -16 || p.y > H + 16) continue;
           const isHov = hoveredStop && hoveredStop.id === s.id;
           pinPositions.push({ stop: s, x: p.x, y: p.y });
 
           ctx.beginPath();
-          ctx.arc(p.x, p.y, isHov ? 11.5 : 8, 0, Math.PI * 2);
-          ctx.fillStyle = isHov ? 'rgba(0, 113, 227, 0.36)' : 'rgba(0, 113, 227, 0.24)';
+          ctx.arc(p.x, p.y, isHov ? 12 : 8.2, 0, Math.PI * 2);
+          ctx.fillStyle = isHov ? 'rgba(0, 113, 227, 0.38)' : 'rgba(0, 113, 227, 0.24)';
           ctx.fill();
 
           ctx.beginPath();
-          ctx.arc(p.x, p.y, isHov ? 5.4 : 4.2, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, isHov ? 5.6 : 4.3, 0, Math.PI * 2);
           ctx.fillStyle = isHov ? '#1d1d1f' : '#0071e3';
           ctx.fill();
           ctx.lineWidth = 1.7;
@@ -1938,108 +2071,6 @@
         ctx.strokeStyle = 'rgba(0, 50, 110, 0.18)';
         ctx.lineWidth = 1;
         ctx.stroke();
-      }
-
-      function drawFlat() {
-        ctx.clearRect(0, 0, W, H);
-        // Subtle ocean tint + graticule
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-        bgGrad.addColorStop(0, '#e3effb');
-        bgGrad.addColorStop(1, '#d3e5f7');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        ctx.strokeStyle = 'rgba(20, 58, 108, 0.08)';
-        ctx.lineWidth = 0.75;
-        for (let lat = -40; lat <= 60; lat += 20) {
-          const a = projFlat(45, lat);
-          ctx.beginPath();
-          ctx.moveTo(20, a.y);
-          ctx.lineTo(W - 20, a.y);
-          ctx.stroke();
-        }
-
-        // Draw all real countries cleanly (splitting rings that cross the shifted meridian -135°W)
-        for (const c of countries) {
-          const isVisited = !!c.v;
-          ctx.fillStyle = isVisited ? 'rgba(0, 113, 227, 0.34)' : '#ffffff';
-          ctx.strokeStyle = isVisited ? 'rgba(0, 113, 227, 0.82)' : 'rgba(98, 118, 144, 0.42)';
-          ctx.lineWidth = isVisited ? 1.1 : 0.7;
-
-          for (const ring of c.p) {
-            const pts = ring.map(([lo, la]) => projFlat(lo, la));
-            // Check if ring crosses map wrap edge
-            let wraps = false;
-            for (let i = 1; i < pts.length; i++) {
-              if (Math.abs(pts[i].x - pts[i - 1].x) > W * 0.4) { wraps = true; break; }
-            }
-            if (wraps) {
-              // Draw non-wrapping segments cleanly without filling across the whole map
-              ctx.beginPath();
-              for (let i = 0; i < pts.length; i++) {
-                if (i === 0 || Math.abs(pts[i].x - pts[i - 1].x) > W * 0.4) {
-                  ctx.moveTo(pts[i].x, pts[i].y);
-                } else {
-                  ctx.lineTo(pts[i].x, pts[i].y);
-                }
-              }
-              ctx.stroke();
-            } else {
-              ctx.beginPath();
-              for (let i = 0; i < pts.length; i++) {
-                if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
-                else ctx.lineTo(pts[i].x, pts[i].y);
-              }
-              ctx.closePath();
-              ctx.fill();
-              ctx.stroke();
-            }
-          }
-        }
-
-        // Travel arcs
-        ctx.save();
-        ctx.strokeStyle = 'rgba(0, 95, 200, 0.48)';
-        ctx.lineWidth = 1.4;
-        ctx.setLineDash([4, 4]);
-        for (let i = 0; i < stops.length - 1; i++) {
-          const a = projFlat(stops[i].lon, stops[i].lat);
-          const b = projFlat(stops[i + 1].lon, stops[i + 1].lat);
-          if (Math.abs(b.x - a.x) > W * 0.6) continue;
-          const mx = (a.x + b.x) / 2;
-          const my = Math.min(a.y, b.y) - Math.min(42, Math.hypot(b.x - a.x, b.y - a.y) * 0.14);
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.quadraticCurveTo(mx, my, b.x, b.y);
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        // Pins
-        pinPositions = [];
-        for (const s of stops) {
-          const p = projFlat(s.lon, s.lat);
-          const isHov = hoveredStop && hoveredStop.id === s.id;
-          pinPositions.push({ stop: s, x: p.x, y: p.y });
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, isHov ? 11 : 7.5, 0, Math.PI * 2);
-          ctx.fillStyle = isHov ? 'rgba(0, 113, 227, 0.36)' : 'rgba(0, 113, 227, 0.22)';
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, isHov ? 5.2 : 4, 0, Math.PI * 2);
-          ctx.fillStyle = isHov ? '#1d1d1f' : '#0071e3';
-          ctx.fill();
-          ctx.lineWidth = 1.6;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
-        }
-      }
-
-      function draw() {
-        if (mode === 'globe') drawGlobe();
-        else drawFlat();
       }
 
       function findNearestPin(mx, my) {
@@ -2080,9 +2111,12 @@
         }
       }
 
-      // Pointer / drag / hover interactions
+      function clampZoom(z) {
+        return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z));
+      }
+
+      // Pointer drag & hover
       canvas.addEventListener('pointerdown', e => {
-        if (mode !== 'globe') return;
         isDragging = true;
         dragMoved = false;
         autoSpin = false;
@@ -2098,15 +2132,16 @@
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
 
-        if (isDragging && mode === 'globe') {
+        if (isDragging) {
           const dx = e.clientX - lastX;
           const dy = e.clientY - lastY;
           if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragMoved = true;
-          rotLon -= dx * 0.35;
-          rotLat = Math.max(-65, Math.min(65, rotLat + dy * 0.32));
+          const sens = 0.35 / Math.sqrt(zoom);
+          rotLon -= dx * sens;
+          rotLat = Math.max(-68, Math.min(68, rotLat + dy * sens * 0.92));
           lastX = e.clientX;
           lastY = e.clientY;
-          draw();
+          drawGlobe();
           tooltip.classList.remove('show');
           return;
         }
@@ -2115,9 +2150,9 @@
         const newId = hit ? hit.stop.id : null;
         const oldId = hoveredStop ? hoveredStop.id : null;
         hoveredStop = hit ? hit.stop : null;
-        canvas.style.cursor = hit ? 'pointer' : (mode === 'globe' ? 'grab' : 'default');
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
         updateTooltip(hit);
-        if (newId !== oldId) draw();
+        if (newId !== oldId) drawGlobe();
       });
 
       canvas.addEventListener('pointerup', e => {
@@ -2133,65 +2168,94 @@
         isDragging = false;
         hoveredStop = null;
         tooltip.classList.remove('show');
-        draw();
+        drawGlobe();
       });
 
-      // Region quick-focus buttons
+      // Scroll-wheel / trackpad pinch zoom when cursor is inside the globe sphere
+      canvas.addEventListener('wheel', e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const { cx, cy, R } = getGlobeGeom();
+        const insideSphere = Math.hypot(mx - cx, my - cy) <= R;
+        if (!insideSphere && !e.ctrlKey) return;
+        e.preventDefault();
+        autoSpin = false;
+        const base = targetZoom !== null ? targetZoom : zoom;
+        const factor = e.ctrlKey ? Math.exp(-e.deltaY * 0.01) : Math.exp(-e.deltaY * 0.0022);
+        targetZoom = clampZoom(base * factor);
+      }, { passive: false });
+
+      // Double-click to zoom in smoothly
+      canvas.addEventListener('dblclick', () => {
+        autoSpin = false;
+        targetZoom = zoom > 3.1 ? 1.0 : clampZoom(zoom * 1.65);
+      });
+
+      // Floating +, -, Reset zoom buttons
+      document.getElementById('zoom-in').addEventListener('click', () => {
+        autoSpin = false;
+        targetZoom = clampZoom((targetZoom ?? zoom) * 1.4);
+      });
+      document.getElementById('zoom-out').addEventListener('click', () => {
+        autoSpin = false;
+        targetZoom = clampZoom((targetZoom ?? zoom) / 1.4);
+      });
+      document.getElementById('zoom-reset').addEventListener('click', () => {
+        regionPills.querySelectorAll('.region-pill').forEach(b => b.classList.remove('active'));
+        regionPills.querySelector('.region-pill[data-zoom="1"]').classList.add('active');
+        targetLon = 114;
+        targetLat = 26;
+        targetZoom = 1.0;
+        autoSpin = false;
+      });
+
+      // Region quick-focus buttons (including China zoomed-in view!)
       regionPills.addEventListener('click', e => {
         const btn = e.target.closest('.region-pill');
         if (!btn) return;
         regionPills.querySelectorAll('.region-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        if (mode !== 'globe') {
-          document.querySelector('#map-mode-toggle .seg-btn[data-mode="globe"]').click();
-        }
         autoSpin = false;
         targetLon = parseFloat(btn.dataset.lon);
         targetLat = parseFloat(btn.dataset.lat);
+        targetZoom = parseFloat(btn.dataset.zoom || '1');
       });
 
-      // 3D Globe / World Map mode toggle
-      document.getElementById('map-mode-toggle').addEventListener('click', e => {
-        const btn = e.target.closest('.seg-btn');
-        if (!btn) return;
-        document.querySelectorAll('#map-mode-toggle .seg-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        mode = btn.dataset.mode;
-        canvas.classList.toggle('flat-mode', mode === 'flat');
-        regionPills.style.opacity = mode === 'globe' ? '1' : '0.35';
-        regionPills.style.pointerEvents = mode === 'globe' ? 'auto' : 'none';
-        mapHint.textContent = mode === 'globe'
-          ? 'Drag the globe to explore · Click any pin to jump to that journey'
-          : 'Full world map · Hover or click any pin to preview and jump to that journey';
-        hoveredStop = null;
-        tooltip.classList.remove('show');
-        draw();
-      });
-
-      // Smooth animation loop (gentle auto-spin + smooth region focus transitions)
+      // Smooth animation loop
       function tick() {
         let dirty = false;
-        if (mode === 'globe' && !isDragging) {
+        if (!isDragging) {
           if (targetLon !== null && targetLat !== null) {
             let dLon = targetLon - rotLon;
             if (dLon > 180) dLon -= 360;
             if (dLon < -180) dLon += 360;
             const dLat = targetLat - rotLat;
-            rotLon += dLon * 0.1;
-            rotLat += dLat * 0.1;
+            rotLon += dLon * 0.11;
+            rotLat += dLat * 0.11;
             dirty = true;
-            if (Math.abs(dLon) < 0.15 && Math.abs(dLat) < 0.15) {
+            if (Math.abs(dLon) < 0.12 && Math.abs(dLat) < 0.12) {
               rotLon = targetLon;
               rotLat = targetLat;
               targetLon = null;
               targetLat = null;
             }
-          } else if (autoSpin && !hoveredStop) {
-            rotLon = ((rotLon + 0.06 + 180) % 360) - 180;
+          }
+          if (targetZoom !== null) {
+            const dz = targetZoom - zoom;
+            zoom += dz * 0.14;
+            dirty = true;
+            if (Math.abs(dz) < 0.008) {
+              zoom = targetZoom;
+              targetZoom = null;
+            }
+          }
+          if (targetLon === null && targetZoom === null && autoSpin && !hoveredStop && zoom <= 1.05) {
+            rotLon = ((rotLon + 0.055 + 180) % 360) - 180;
             dirty = true;
           }
         }
-        if (dirty) draw();
+        if (dirty) drawGlobe();
         requestAnimationFrame(tick);
       }
 
