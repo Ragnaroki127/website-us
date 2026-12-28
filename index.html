@@ -1625,6 +1625,7 @@
           <div class="map-legend">
             <span class="legend-item"><span class="legend-swatch"></span><span id="legend-area-lbl">Visited Countries</span></span>
             <span class="legend-item"><span class="legend-dot" style="background:#0071e3;"></span>Journey Stop</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#ff3b5c; box-shadow:0 0 0 2.5px rgba(255,59,92,0.28);"></span>Home (Beijing)</span>
           </div>
           <div class="map-zoom-controls">
             <div class="zoom-group">
@@ -1763,6 +1764,16 @@
       const countries = window.WORLD_GEO || [];
       const cnProvinces = window.CHINA_PROVINCES || [];
       const stops = DATA.journeys.filter(j => j.lat != null && j.lon != null);
+      const HOME_BEIJING = {
+        id: 'home-beijing',
+        isHome: true,
+        place: 'Beijing · Home',
+        displayDate: 'Where we live',
+        lat: 39.9042,
+        lon: 116.4074,
+        src: 'photos/s-2023-grad.jpg'
+      };
+      let pulsePhase = 0;
 
       const DEG = Math.PI / 180;
       const MIN_ZOOM = 1.0;
@@ -2057,6 +2068,69 @@
           ctx.stroke();
         }
 
+        // Special Home Marker: Beijing (warm coral-rose pulsing beacon + crisp home badge)
+        {
+          const hp = projGlobe(HOME_BEIJING.lon, HOME_BEIJING.lat, cx, cy, R);
+          if (hp.z > 0.03 && hp.x >= -24 && hp.x <= W + 24 && hp.y >= -24 && hp.y <= H + 24) {
+            const isHov = hoveredStop && hoveredStop.id === HOME_BEIJING.id;
+            pinPositions.push({ stop: HOME_BEIJING, x: hp.x, y: hp.y, priority: 1 });
+
+            // Breathing pulse ring
+            const pulse = 0.5 + 0.5 * Math.sin(pulsePhase);
+            ctx.beginPath();
+            ctx.arc(hp.x, hp.y, (isHov ? 16 : 11.5) + pulse * 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 59, 92, ${(0.22 - pulse * 0.12).toFixed(3)})`;
+            ctx.fill();
+
+            // Inner warm halo
+            ctx.beginPath();
+            ctx.arc(hp.x, hp.y, isHov ? 11.5 : 9, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 59, 92, 0.28)';
+            ctx.fill();
+
+            // Core coral-rose circle with crisp white border
+            const rCore = isHov ? 7.4 : 6.2;
+            ctx.beginPath();
+            ctx.arc(hp.x, hp.y, rCore, 0, Math.PI * 2);
+            ctx.fillStyle = '#ff3b5c';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            // Tiny crisp white heart inside the Beijing Home pin
+            ctx.save();
+            ctx.translate(hp.x, hp.y + 0.4);
+            const hs = isHov ? 0.34 : 0.28;
+            ctx.scale(hs, hs);
+            ctx.beginPath();
+            ctx.moveTo(0, 6);
+            ctx.bezierCurveTo(-10, -2, -10, -10, -4.5, -10);
+            ctx.bezierCurveTo(-1.5, -10, 0, -7.2, 0, -5.5);
+            ctx.bezierCurveTo(0, -7.2, 1.5, -10, 4.5, -10);
+            ctx.bezierCurveTo(10, -10, 10, -2, 0, 6);
+            ctx.closePath();
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.restore();
+
+            // Subtle "Home" pill tag when not zoomed into full province labels
+            if (zoom < 1.8) {
+              ctx.save();
+              ctx.font = '600 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              const lx = hp.x + 11, ly = hp.y - 1;
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+              ctx.strokeText('Beijing', lx, ly);
+              ctx.fillStyle = '#c81e42';
+              ctx.fillText('Beijing', lx, ly);
+              ctx.restore();
+            }
+          }
+        }
+
         // Subtle inner atmospheric rim highlight
         const rimGrad = ctx.createRadialGradient(cx, cy, R * 0.82, cx, cy, R);
         rimGrad.addColorStop(0, 'rgba(255,255,255,0)');
@@ -2074,10 +2148,12 @@
       }
 
       function findNearestPin(mx, my) {
-        let best = null, bestD = 16;
+        let best = null, bestD = 17;
         for (const item of pinPositions) {
           const d = Math.hypot(item.x - mx, item.y - my);
-          if (d < bestD) { best = item; bestD = d; }
+          // Give Home pin slight priority if right next to another pin
+          const effD = item.priority ? d - 2.5 : d;
+          if (d < 17 && effD < bestD) { best = item; bestD = effD; }
         }
         return best;
       }
@@ -2099,6 +2175,13 @@
       }
 
       function jumpToJourney(stop) {
+        if (stop.isHome) {
+          autoSpin = false;
+          targetLon = HOME_BEIJING.lon;
+          targetLat = HOME_BEIJING.lat;
+          targetZoom = zoom < 2.2 ? 2.65 : 1.0;
+          return;
+        }
         const activeFilter = document.querySelector('#journey-filters .seg-btn.active');
         if (activeFilter && activeFilter.dataset.year !== 'all') {
           document.querySelector('#journey-filters .seg-btn[data-year="all"]').click();
@@ -2224,7 +2307,8 @@
 
       // Smooth animation loop
       function tick() {
-        let dirty = false;
+        pulsePhase += 0.045;
+        let dirty = true; // Keeps Beijing Home beacon gently pulsing
         if (!isDragging) {
           if (targetLon !== null && targetLat !== null) {
             let dLon = targetLon - rotLon;
@@ -2233,7 +2317,6 @@
             const dLat = targetLat - rotLat;
             rotLon += dLon * 0.11;
             rotLat += dLat * 0.11;
-            dirty = true;
             if (Math.abs(dLon) < 0.12 && Math.abs(dLat) < 0.12) {
               rotLon = targetLon;
               rotLat = targetLat;
@@ -2244,7 +2327,6 @@
           if (targetZoom !== null) {
             const dz = targetZoom - zoom;
             zoom += dz * 0.14;
-            dirty = true;
             if (Math.abs(dz) < 0.008) {
               zoom = targetZoom;
               targetZoom = null;
@@ -2252,7 +2334,6 @@
           }
           if (targetLon === null && targetZoom === null && autoSpin && !hoveredStop && zoom <= 1.05) {
             rotLon = ((rotLon + 0.055 + 180) % 360) - 180;
-            dirty = true;
           }
         }
         if (dirty) drawGlobe();
