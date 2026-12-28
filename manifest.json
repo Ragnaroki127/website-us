@@ -2,12 +2,12 @@
   "hero": [
     {
       "id": "hero-wedding",
-      "tag": "HERO_2",
-      "title": "Us.",
-      "subtitle": "Me & Mengmeng · Since Summer 2019",
+      "tag": "HERO_NEW",
+      "title": "LOVE & FRIENDSHIP",
+      "subtitle": "Haoxin & Yimeng · 2019 to NOW",
       "place": "Wedding Portrait",
       "caption": "From our first summer in 2019 to forever.",
-      "uuid": "6D5478E6-79B4-45D8-9BD2-3CA52B52DF50",
+      "uuid": "019FB64D-8365-4512-8DBF-87A07876C3B4",
       "section": "hero",
       "origWidth": 5472,
       "origHeight": 3648,
@@ -26,13 +26,14 @@
       "webHeight": 1733,
       "aspect": 1.5003,
       "palette": [
-        "#55798D",
-        "#CDD7E8",
-        "#3E565F",
-        "#232721",
-        "#979CA8"
+        "#8BA3CE",
+        "#182D4C",
+        "#42638C",
+        "#D5C4DA",
+        "#141D2D"
       ],
-      "accent": "#55798D"
+      "accent": "#42638C",
+      "origFilename": "a50e6038ap628cf49942df8b66819b3b.jpg"
     }
   ],
   "journeys": [
