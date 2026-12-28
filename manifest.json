@@ -52,13 +52,13 @@
       "aperture": "f/22.0",
       "iso": "ISO 100",
       "palette": [
-        "#321E0E",
-        "#0B0706",
-        "#69371A",
-        "#93694D",
+        "#331F0E",
+        "#0C0706",
+        "#6A381A",
+        "#936A4E",
         "#C2BFBC"
       ],
-      "accent": "#321E0E",
+      "accent": "#331F0E",
       "section": "journeys",
       "gallery": [
         {
@@ -71,10 +71,10 @@
           "aperture": "f/22.0",
           "iso": "ISO 100",
           "palette": [
-            "#321E0E",
-            "#0B0706",
-            "#69371A",
-            "#93694D",
+            "#331F0E",
+            "#0C0706",
+            "#6A381A",
+            "#936A4E",
             "#C2BFBC"
           ]
         },
@@ -97,87 +97,87 @@
         },
         {
           "src": "photos/j-beijing-3.jpg",
-          "displayDate": "Aug 06, 2023",
-          "monthLabel": "Aug, 2023",
-          "lat": 39.9336,
-          "lon": 116.4678,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.2",
-          "iso": "ISO 50",
+          "displayDate": "Nov 01, 2025",
+          "monthLabel": "Nov, 2025",
+          "lat": 39.9042,
+          "lon": 116.4074,
+          "camera": "NIKON Z f",
+          "aperture": "f/2.8",
+          "iso": "ISO 100",
           "palette": [
-            "#C6D1D9",
-            "#2F3330",
-            "#1C1E1B",
-            "#4A4E4B",
-            "#707676"
+            "#6D5F62",
+            "#9C7F89",
+            "#262E38",
+            "#E8EEF4",
+            "#BFB2B6"
           ]
         },
         {
           "src": "photos/j-beijing-4.jpg",
-          "displayDate": "Mar 25, 2025",
-          "monthLabel": "Mar, 2025",
-          "lat": 40.0494,
-          "lon": 116.3117,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "displayDate": "Jun 22, 2025",
+          "monthLabel": "Jun, 2025",
+          "lat": 39.9042,
+          "lon": 116.4074,
+          "camera": "NIKON Z f",
+          "aperture": "f/2.8",
+          "iso": "ISO 100",
           "palette": [
-            "#2C537E",
-            "#3E6BA2",
-            "#666A6C",
-            "#9A9B9A",
-            "#2E302F"
+            "#4A7C43",
+            "#6DA066",
+            "#335127",
+            "#CFB391",
+            "#1E2A13"
           ]
         },
         {
           "src": "photos/j-beijing-5.jpg",
-          "displayDate": "Mar 25, 2023",
-          "monthLabel": "Mar, 2023",
-          "lat": 39.9109,
-          "lon": 116.3943,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "displayDate": "Mar 23, 2024",
+          "monthLabel": "Mar, 2024",
+          "lat": 39.8766,
+          "lon": 116.1712,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#395E8D",
-            "#406698",
-            "#5E2831",
-            "#CA8D99",
-            "#5A719B"
+            "#706B61",
+            "#3E3630",
+            "#999694",
+            "#97755E",
+            "#C8C9CC"
           ]
         },
         {
           "src": "photos/j-beijing-6.jpg",
-          "displayDate": "Aug 23, 2025",
-          "monthLabel": "Aug, 2025",
-          "lat": 40.0169,
-          "lon": 116.3046,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 50",
+          "displayDate": "Oct 21, 2023",
+          "monthLabel": "Oct, 2023",
+          "lat": 39.9042,
+          "lon": 116.4074,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/6.3",
+          "iso": "ISO 100",
           "palette": [
-            "#5E6845",
-            "#777D5E",
-            "#9B9884",
-            "#454831",
-            "#C9C4BD"
+            "#07589D",
+            "#0D61AD",
+            "#1B69B2",
+            "#9C843B",
+            "#5B6352"
           ]
         },
         {
           "src": "photos/j-beijing-7.jpg",
-          "displayDate": "Sep 13, 2026",
-          "monthLabel": "Sep, 2026",
-          "lat": 39.9854,
-          "lon": 116.2539,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/2.8",
-          "iso": "ISO 20",
+          "displayDate": "Mar 09, 2025",
+          "monthLabel": "Mar, 2025",
+          "lat": 39.9042,
+          "lon": 116.4074,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.0",
+          "iso": "ISO 100",
           "palette": [
-            "#83B8F2",
-            "#78AAE5",
-            "#26372E",
-            "#58651D",
-            "#668188"
+            "#98928A",
+            "#837F7A",
+            "#A8A196",
+            "#676665",
+            "#454443"
           ]
         }
       ]
@@ -193,17 +193,17 @@
       "lat": 25.7735,
       "lon": 100.15,
       "src": "photos/j-dali.jpg",
-      "camera": "iPhone 14 Pro",
-      "aperture": "f/2.2",
-      "iso": "ISO 40",
+      "camera": "NIKON D5600",
+      "aperture": "f/8.0",
+      "iso": "ISO 400",
       "palette": [
-        "#444A45",
-        "#909A9B",
-        "#C6C9C0",
-        "#656F73",
-        "#232626"
+        "#8E9397",
+        "#425A68",
+        "#6C797F",
+        "#B2ABA6",
+        "#2F372F"
       ],
-      "accent": "#444A45",
+      "accent": "#8E9397",
       "section": "journeys",
       "gallery": [
         {
@@ -212,100 +212,66 @@
           "monthLabel": "May, 2023",
           "lat": 25.7735,
           "lon": 100.15,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.2",
-          "iso": "ISO 40",
+          "camera": "NIKON D5600",
+          "aperture": "f/8.0",
+          "iso": "ISO 400",
           "palette": [
-            "#444A45",
-            "#909A9B",
-            "#C6C9C0",
-            "#656F73",
-            "#232626"
+            "#8E9397",
+            "#425A68",
+            "#6C797F",
+            "#B2ABA6",
+            "#2F372F"
           ]
         },
         {
           "src": "photos/j-dali-2.jpg",
-          "displayDate": "Apr 29, 2023",
-          "monthLabel": "Apr, 2023",
-          "lat": 25.709,
-          "lon": 100.1473,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 64",
+          "displayDate": "May 01, 2023",
+          "monthLabel": "May, 2023",
+          "lat": 25.6197,
+          "lon": 100.2248,
+          "camera": "NIKON D5600",
+          "aperture": "f/8.0",
+          "iso": "ISO 400",
           "palette": [
-            "#4F626E",
-            "#7B8E9C",
-            "#9DAAB3",
-            "#1F2619",
-            "#D0D5D2"
+            "#8493A5",
+            "#6D7986",
+            "#A7AFBD",
+            "#CACCD3",
+            "#404840"
           ]
         },
         {
           "src": "photos/j-dali-3.jpg",
           "displayDate": "Apr 29, 2023",
           "monthLabel": "Apr, 2023",
-          "lat": 25.7081,
-          "lon": 100.1444,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 25.7735,
+          "lon": 100.15,
+          "camera": "NIKON D5600",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#242F0D",
-            "#7D94A7",
-            "#6F899D",
-            "#50493B",
-            "#84745F"
+            "#241710",
+            "#58524D",
+            "#F4893A",
+            "#995B22",
+            "#A29F9D"
           ]
         },
         {
           "src": "photos/j-dali-4.jpg",
           "displayDate": "May 01, 2023",
           "monthLabel": "May, 2023",
-          "lat": 25.8541,
-          "lon": 100.1374,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 25.7735,
+          "lon": 100.15,
+          "camera": "NIKON D5600",
+          "aperture": "f/8.0",
+          "iso": "ISO 400",
           "palette": [
-            "#917450",
-            "#C7AE7E",
-            "#6B7E92",
-            "#97A4AE",
-            "#443E3A"
-          ]
-        },
-        {
-          "src": "photos/j-dali-5.jpg",
-          "displayDate": "Apr 29, 2023",
-          "monthLabel": "Apr, 2023",
-          "lat": 25.6929,
-          "lon": 100.2089,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 64",
-          "palette": [
-            "#9BB8D6",
-            "#414A35",
-            "#282E1D",
-            "#59655B",
-            "#788A90"
-          ]
-        },
-        {
-          "src": "photos/j-dali-6.jpg",
-          "displayDate": "May 01, 2023",
-          "monthLabel": "May, 2023",
-          "lat": 25.825,
-          "lon": 100.1492,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
-          "palette": [
-            "#94A6B4",
-            "#788790",
-            "#545753",
-            "#C7D1D9",
-            "#5F89BE"
+            "#343028",
+            "#BFC4C9",
+            "#635B51",
+            "#ACB2B8",
+            "#9A8A81"
           ]
         }
       ]
@@ -321,102 +287,119 @@
       "lat": 35.6608,
       "lon": 139.7287,
       "src": "photos/j-tokyo.jpg",
-      "camera": "iPhone 14 Pro",
-      "aperture": "f/2.8",
-      "iso": "ISO 125",
+      "camera": "NIKON Z 6_2",
+      "aperture": "f/8.0",
+      "iso": "ISO 100",
       "palette": [
-        "#A8B1BE",
-        "#E6D7CB",
-        "#848A8F",
-        "#5F6269",
-        "#2E373E"
+        "#09171E",
+        "#060C11",
+        "#2B2F2D",
+        "#5B584F",
+        "#8F999B"
       ],
-      "accent": "#A8B1BE",
+      "accent": "#09171E",
       "section": "journeys",
       "gallery": [
         {
           "src": "photos/j-tokyo.jpg",
-          "displayDate": "Oct 06, 2023",
+          "displayDate": "Oct 02, 2023",
           "monthLabel": "Oct, 2023",
           "lat": 35.6608,
           "lon": 139.7287,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 125",
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#A8B1BE",
-            "#E6D7CB",
-            "#848A8F",
-            "#5F6269",
-            "#2E373E"
+            "#09171E",
+            "#060C11",
+            "#2B2F2D",
+            "#5B584F",
+            "#8F999B"
           ]
         },
         {
           "src": "photos/j-tokyo-2.jpg",
-          "displayDate": "Oct 03, 2023",
+          "displayDate": "Oct 05, 2023",
           "monthLabel": "Oct, 2023",
-          "lat": 35.6272,
-          "lon": 139.893,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 35.6608,
+          "lon": 139.7287,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#79AFE8",
-            "#2B6186",
-            "#6E6A61",
-            "#A8ADA8",
-            "#2B3031"
+            "#3D6F92",
+            "#131E27",
+            "#6C889B",
+            "#576874",
+            "#ADB1B0"
           ]
         },
         {
           "src": "photos/j-tokyo-3.jpg",
-          "displayDate": "Oct 03, 2023",
+          "displayDate": "Oct 02, 2023",
           "monthLabel": "Oct, 2023",
-          "lat": 35.6271,
-          "lon": 139.8927,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 1600",
+          "lat": 35.6608,
+          "lon": 139.7287,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/4.0",
+          "iso": "ISO 100",
           "palette": [
-            "#1B1C16",
-            "#242018",
-            "#0C0B06",
-            "#8D5627",
-            "#D8B467"
+            "#3E4331",
+            "#7199C3",
+            "#A2BBDD",
+            "#D5DDED",
+            "#686C6B"
           ]
         },
         {
           "src": "photos/j-tokyo-4.jpg",
-          "displayDate": "Oct 06, 2023",
+          "displayDate": "Oct 02, 2023",
           "monthLabel": "Oct, 2023",
-          "lat": 35.6798,
-          "lon": 139.7555,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 35.6608,
+          "lon": 139.7287,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/4.0",
+          "iso": "ISO 100",
           "palette": [
-            "#071415",
-            "#19292D",
-            "#BBD2DC",
-            "#3E4944",
-            "#737F7B"
+            "#5D2A25",
+            "#9CACBF",
+            "#849BB6",
+            "#B8BFC8",
+            "#6E87A5"
           ]
         },
         {
           "src": "photos/j-tokyo-5.jpg",
-          "displayDate": "Oct 04, 2023",
+          "displayDate": "Oct 03, 2023",
           "monthLabel": "Oct, 2023",
-          "lat": 35.7141,
-          "lon": 139.7964,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 35.6608,
+          "lon": 139.7287,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#201719",
-            "#BACCDA",
-            "#453C39",
-            "#CEE0ED",
-            "#828383"
+            "#16648C",
+            "#B3D3EE",
+            "#5D5B55",
+            "#878A90",
+            "#212727"
+          ]
+        },
+        {
+          "src": "photos/j-tokyo-6.jpg",
+          "displayDate": "Oct 02, 2023",
+          "monthLabel": "Oct, 2023",
+          "lat": 35.6608,
+          "lon": 139.7287,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/7.1",
+          "iso": "ISO 100",
+          "palette": [
+            "#2B2A2C",
+            "#09090A",
+            "#4A3B31",
+            "#8C6241",
+            "#EEC67C"
           ]
         }
       ]
@@ -432,102 +415,119 @@
       "lat": 34.6853,
       "lon": 135.5318,
       "src": "photos/j-osaka.jpg",
-      "camera": "iPhone 14 Pro",
-      "aperture": "f/2.8",
-      "iso": "ISO 32",
+      "camera": "NIKON Z 6_2",
+      "aperture": "f/8.0",
+      "iso": "ISO 100",
       "palette": [
-        "#CCD8DF",
-        "#545637",
-        "#252916",
-        "#ABB9C4",
-        "#797C6C"
+        "#A3A7B4",
+        "#3E3B33",
+        "#292719",
+        "#79767C",
+        "#5D5554"
       ],
-      "accent": "#CCD8DF",
+      "accent": "#A3A7B4",
       "section": "journeys",
       "gallery": [
         {
           "src": "photos/j-osaka.jpg",
-          "displayDate": "Apr 04, 2024",
+          "displayDate": "Apr 08, 2024",
           "monthLabel": "Apr, 2024",
           "lat": 34.6853,
           "lon": 135.5318,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#CCD8DF",
-            "#545637",
-            "#252916",
-            "#ABB9C4",
-            "#797C6C"
+            "#A3A7B4",
+            "#3E3B33",
+            "#292719",
+            "#79767C",
+            "#5D5554"
           ]
         },
         {
           "src": "photos/j-osaka-2.jpg",
-          "displayDate": "Apr 16, 2024",
+          "displayDate": "Apr 06, 2024",
           "monthLabel": "Apr, 2024",
-          "lat": 35.0209,
-          "lon": 135.8,
-          "camera": "",
-          "aperture": "",
-          "iso": "",
+          "lat": 34.6853,
+          "lon": 135.5318,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#CECFD4",
-            "#B9B3B6",
-            "#9F918D",
-            "#413934",
-            "#726662"
+            "#49471E",
+            "#292911",
+            "#625A36",
+            "#A0AABD",
+            "#A38E67"
           ]
         },
         {
           "src": "photos/j-osaka-3.jpg",
           "displayDate": "Apr 07, 2024",
           "monthLabel": "Apr, 2024",
-          "lat": 34.8897,
-          "lon": 135.8077,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 34.6853,
+          "lon": 135.5318,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/8.0",
+          "iso": "ISO 400",
           "palette": [
-            "#788055",
-            "#4F5A44",
-            "#A2A27F",
-            "#C4D9E7",
-            "#25312B"
+            "#838A67",
+            "#5B794A",
+            "#645C57",
+            "#3B3D2E",
+            "#A69E8C"
           ]
         },
         {
           "src": "photos/j-osaka-4.jpg",
           "displayDate": "Apr 07, 2024",
           "monthLabel": "Apr, 2024",
-          "lat": 34.889,
-          "lon": 135.8139,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 34.8888,
+          "lon": 135.8135,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#5A6041",
-            "#93B1CB",
-            "#BDD5E8",
-            "#2F281F",
-            "#8A9C8E"
+            "#443F32",
+            "#2B2119",
+            "#A3C1E1",
+            "#605B58",
+            "#807F7A"
           ]
         },
         {
           "src": "photos/j-osaka-5.jpg",
+          "displayDate": "Apr 05, 2024",
+          "monthLabel": "Apr, 2024",
+          "lat": 34.6853,
+          "lon": 135.5318,
+          "camera": "NIKON Z 6_2",
+          "aperture": "f/11.0",
+          "iso": "ISO 100",
+          "palette": [
+            "#382B1A",
+            "#BAB9C2",
+            "#CBCAD2",
+            "#5A4E4A",
+            "#7F899A"
+          ]
+        },
+        {
+          "src": "photos/j-osaka-6.jpg",
           "displayDate": "Apr 06, 2024",
           "monthLabel": "Apr, 2024",
-          "lat": 35.0386,
-          "lon": 135.7345,
-          "camera": "iPhone 14 Pro",
+          "lat": 34.6853,
+          "lon": 135.5318,
+          "camera": "NIKON Z 6_2",
           "aperture": "f/1.8",
-          "iso": "ISO 64",
+          "iso": "ISO 400",
           "palette": [
-            "#636843",
-            "#7E805D",
-            "#C5D7E3",
-            "#3B3F2A",
-            "#AEAE94"
+            "#080603",
+            "#201A10",
+            "#4B3928",
+            "#8A6F62",
+            "#C5B5B1"
           ]
         }
       ]
@@ -641,13 +641,13 @@
       "aperture": "f/4.0",
       "iso": "ISO 100",
       "palette": [
-        "#8A8C70",
-        "#696F4D",
-        "#CEDCEF",
-        "#A9A8A5",
-        "#252727"
+        "#6D7250",
+        "#90917B",
+        "#D7E2F2",
+        "#B1BBCB",
+        "#262828"
       ],
-      "accent": "#8A8C70",
+      "accent": "#6D7250",
       "section": "journeys",
       "gallery": [
         {
@@ -660,11 +660,11 @@
           "aperture": "f/4.0",
           "iso": "ISO 100",
           "palette": [
-            "#8A8C70",
-            "#696F4D",
-            "#CEDCEF",
-            "#A9A8A5",
-            "#252727"
+            "#6D7250",
+            "#90917B",
+            "#D7E2F2",
+            "#B1BBCB",
+            "#262828"
           ]
         },
         {
@@ -674,18 +674,52 @@
           "lat": 41.0697,
           "lon": 111.8215,
           "camera": "NIKON Z f",
-          "aperture": "f/6.3",
+          "aperture": "f/4.0",
           "iso": "ISO 100",
           "palette": [
-            "#8C8569",
-            "#98B3D5",
-            "#5E6C60",
-            "#BDCCE3",
-            "#181A1E"
+            "#616758",
+            "#8F9EBA",
+            "#AAB2CB",
+            "#848283",
+            "#2C2E29"
           ]
         },
         {
           "src": "photos/j-mongolia-3.jpg",
+          "displayDate": "Aug 18, 2024",
+          "monthLabel": "Aug, 2024",
+          "lat": 41.0697,
+          "lon": 111.8215,
+          "camera": "NIKON Z f",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
+          "palette": [
+            "#6E744D",
+            "#AEC4E1",
+            "#81856D",
+            "#8E9AA0",
+            "#383C2A"
+          ]
+        },
+        {
+          "src": "photos/j-mongolia-4.jpg",
+          "displayDate": "Aug 18, 2024",
+          "monthLabel": "Aug, 2024",
+          "lat": 41.0697,
+          "lon": 111.8215,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.0",
+          "iso": "ISO 100",
+          "palette": [
+            "#858367",
+            "#81A2D5",
+            "#DDE7F5",
+            "#B1C3DE",
+            "#252621"
+          ]
+        },
+        {
+          "src": "photos/j-mongolia-5.jpg",
           "displayDate": "Aug 17, 2024",
           "monthLabel": "Aug, 2024",
           "lat": 41.0697,
@@ -694,28 +728,11 @@
           "aperture": "f/4.0",
           "iso": "ISO 100",
           "palette": [
-            "#A8A58C",
-            "#94957E",
-            "#A9C2F2",
-            "#F78078",
-            "#42383F"
-          ]
-        },
-        {
-          "src": "photos/j-mongolia-4.jpg",
-          "displayDate": "Aug 18, 2024",
-          "monthLabel": "Aug, 2024",
-          "lat": 40.8002,
-          "lon": 111.6538,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 64",
-          "palette": [
-            "#668DB5",
-            "#312D1E",
-            "#956A4A",
-            "#88A9C7",
-            "#CFCABF"
+            "#47543B",
+            "#C7C9CA",
+            "#DC6553",
+            "#746D50",
+            "#2C3120"
           ]
         }
       ]
@@ -732,16 +749,16 @@
       "lon": 151.2153,
       "src": "photos/j-sydney.jpg",
       "camera": "NIKON Z f",
-      "aperture": "f/5.6",
+      "aperture": "f/8.0",
       "iso": "ISO 100",
       "palette": [
-        "#2B2D31",
-        "#E0E0DA",
-        "#5E6878",
-        "#C3BDB4",
-        "#929598"
+        "#4A5969",
+        "#618CB6",
+        "#8FA4BE",
+        "#2D3338",
+        "#C1C5CC"
       ],
-      "accent": "#2B2D31",
+      "accent": "#4A5969",
       "section": "journeys",
       "gallery": [
         {
@@ -751,99 +768,99 @@
           "lat": -33.8569,
           "lon": 151.2153,
           "camera": "NIKON Z f",
-          "aperture": "f/5.6",
+          "aperture": "f/8.0",
           "iso": "ISO 100",
           "palette": [
-            "#2B2D31",
-            "#E0E0DA",
-            "#5E6878",
-            "#C3BDB4",
-            "#929598"
+            "#4A5969",
+            "#618CB6",
+            "#8FA4BE",
+            "#2D3338",
+            "#C1C5CC"
           ]
         },
         {
           "src": "photos/j-sydney-2.jpg",
           "displayDate": "Oct 01, 2024",
           "monthLabel": "Oct, 2024",
-          "lat": -34.5547,
-          "lon": 150.8332,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
+          "lat": -33.8569,
+          "lon": 151.2153,
+          "camera": "NIKON Z f",
+          "aperture": "f/8.0",
           "iso": "ISO 100",
           "palette": [
-            "#353B43",
-            "#9095A0",
-            "#84B2EA",
-            "#5D636D",
-            "#C8CBCE"
+            "#0F5782",
+            "#7AB0D6",
+            "#353F33",
+            "#666A6A",
+            "#B3B0AC"
           ]
         },
         {
           "src": "photos/j-sydney-3.jpg",
-          "displayDate": "Oct 06, 2024",
+          "displayDate": "Oct 01, 2024",
           "monthLabel": "Oct, 2024",
-          "lat": -33.9903,
-          "lon": 151.2318,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": -33.8569,
+          "lon": 151.2153,
+          "camera": "NIKON Z f",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#1A1913",
-            "#BBAB85",
-            "#3D372D",
-            "#87908C",
-            "#686B67"
+            "#85B0DD",
+            "#A5BFDD",
+            "#494A45",
+            "#C5D1E3",
+            "#7D8892"
           ]
         },
         {
           "src": "photos/j-sydney-4.jpg",
-          "displayDate": "Oct 01, 2024",
-          "monthLabel": "Oct, 2024",
-          "lat": -34.098,
-          "lon": 151.1616,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "displayDate": "Sep 30, 2024",
+          "monthLabel": "Sep, 2024",
+          "lat": -33.8649,
+          "lon": 151.2173,
+          "camera": "NIKON Z f",
+          "aperture": "f/18.0",
+          "iso": "ISO 100",
           "palette": [
-            "#205683",
-            "#74AEE0",
-            "#5B9DDE",
-            "#3C3C37",
-            "#797A7B"
+            "#A6A6A6",
+            "#C8C8C8",
+            "#191919",
+            "#585858",
+            "#7C7C7C"
           ]
         },
         {
           "src": "photos/j-sydney-5.jpg",
-          "displayDate": "Oct 06, 2024",
+          "displayDate": "Oct 01, 2024",
           "monthLabel": "Oct, 2024",
-          "lat": -33.9907,
-          "lon": 151.232,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": -33.8569,
+          "lon": 151.2153,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.0",
+          "iso": "ISO 100",
           "palette": [
-            "#86A7BB",
-            "#A0C8E3",
-            "#D5E9E6",
-            "#4C5356",
-            "#88867B"
+            "#1D2C3D",
+            "#3B4551",
+            "#B5A89C",
+            "#7A7777",
+            "#0A131B"
           ]
         },
         {
           "src": "photos/j-sydney-6.jpg",
-          "displayDate": "Oct 01, 2024",
-          "monthLabel": "Oct, 2024",
-          "lat": -34.2242,
-          "lon": 150.9971,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "displayDate": "Sep 30, 2024",
+          "monthLabel": "Sep, 2024",
+          "lat": -33.8732,
+          "lon": 151.2061,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#3A71B4",
-            "#245871",
-            "#6EA5DD",
-            "#3B3E30",
-            "#757151"
+            "#8A8A8A",
+            "#D0D0D0",
+            "#A3A3A3",
+            "#1E1E1E",
+            "#525252"
           ]
         }
       ]
@@ -953,102 +970,102 @@
       "lat": 43.4748,
       "lon": 142.6388,
       "src": "photos/j-hokkaido.jpg",
-      "camera": "iPhone 14 Pro",
-      "aperture": "f/1.8",
+      "camera": "NIKON Z f",
+      "aperture": "f/5.6",
       "iso": "ISO 100",
       "palette": [
-        "#5B603E",
-        "#828645",
-        "#32372B",
-        "#CEC9C2",
-        "#949691"
+        "#D3E1EF",
+        "#3A423F",
+        "#9AABB2",
+        "#191F1D",
+        "#646F68"
       ],
-      "accent": "#5B603E",
+      "accent": "#D3E1EF",
       "section": "journeys",
       "gallery": [
         {
           "src": "photos/j-hokkaido.jpg",
-          "displayDate": "Jun 02, 2025",
+          "displayDate": "Jun 01, 2025",
           "monthLabel": "Jun, 2025",
           "lat": 43.4748,
           "lon": 142.6388,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
           "iso": "ISO 100",
           "palette": [
-            "#5B603E",
-            "#828645",
-            "#32372B",
-            "#CEC9C2",
-            "#949691"
+            "#D3E1EF",
+            "#3A423F",
+            "#9AABB2",
+            "#191F1D",
+            "#646F68"
           ]
         },
         {
           "src": "photos/j-hokkaido-2.jpg",
           "displayDate": "Jun 01, 2025",
           "monthLabel": "Jun, 2025",
-          "lat": 43.1955,
-          "lon": 141.0058,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 125",
+          "lat": 43.4748,
+          "lon": 142.6388,
+          "camera": "NIKON Z f",
+          "aperture": "f/6.3",
+          "iso": "ISO 100",
           "palette": [
-            "#CCB49C",
-            "#AA7250",
-            "#353034",
-            "#E2E6E1",
-            "#798080"
+            "#99C9ED",
+            "#619BD2",
+            "#597270",
+            "#8393A0",
+            "#345433"
           ]
         },
         {
           "src": "photos/j-hokkaido-3.jpg",
-          "displayDate": "Jun 03, 2025",
+          "displayDate": "Jun 02, 2025",
           "monthLabel": "Jun, 2025",
-          "lat": 43.0569,
-          "lon": 141.3104,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 64",
+          "lat": 43.4748,
+          "lon": 142.6388,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#6A7654",
-            "#47523E",
-            "#9DA099",
-            "#28322A",
-            "#DCE5E9"
+            "#4E4F30",
+            "#EBEDF1",
+            "#D7DFE5",
+            "#BCC7D0",
+            "#999B97"
           ]
         },
         {
           "src": "photos/j-hokkaido-4.jpg",
-          "displayDate": "Jun 04, 2025",
+          "displayDate": "Jun 01, 2025",
           "monthLabel": "Jun, 2025",
-          "lat": 42.6131,
-          "lon": 140.7803,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 43.4748,
+          "lon": 142.6388,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#6F2F3A",
-            "#7D8460",
-            "#B8CBD8",
-            "#A4B5BC",
-            "#D8E4E8"
+            "#B1C4EE",
+            "#253816",
+            "#4A5946",
+            "#6D7882",
+            "#667D3D"
           ]
         },
         {
           "src": "photos/j-hokkaido-5.jpg",
           "displayDate": "Jun 02, 2025",
           "monthLabel": "Jun, 2025",
-          "lat": 43.4939,
-          "lon": 142.6135,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 43.4748,
+          "lon": 142.6388,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#B5C6D1",
-            "#446F68",
-            "#779AA0",
-            "#4B5938",
-            "#2F3D20"
+            "#345D26",
+            "#213B1A",
+            "#557552",
+            "#3D4F47",
+            "#829B9E"
           ]
         }
       ]
@@ -1064,102 +1081,119 @@
       "lat": 46.5874,
       "lon": 7.9605,
       "src": "photos/j-swiss.jpg",
-      "camera": "iPhone 14 Pro",
-      "aperture": "f/1.8",
-      "iso": "ISO 80",
+      "camera": "NIKON Z f",
+      "aperture": "f/8.0",
+      "iso": "ISO 100",
       "palette": [
-        "#4E738A",
-        "#69654D",
-        "#809195",
-        "#282D21",
-        "#B5C0C6"
+        "#6087C4",
+        "#3F5A77",
+        "#444C4A",
+        "#262F29",
+        "#74767F"
       ],
-      "accent": "#4E738A",
+      "accent": "#6087C4",
       "section": "journeys",
       "gallery": [
         {
           "src": "photos/j-swiss.jpg",
-          "displayDate": "Oct 01, 2025",
+          "displayDate": "Oct 02, 2025",
           "monthLabel": "Oct, 2025",
           "lat": 46.5874,
           "lon": 7.9605,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "camera": "NIKON Z f",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#4E738A",
-            "#69654D",
-            "#809195",
-            "#282D21",
-            "#B5C0C6"
+            "#6087C4",
+            "#3F5A77",
+            "#444C4A",
+            "#262F29",
+            "#74767F"
           ]
         },
         {
           "src": "photos/j-swiss-2.jpg",
-          "displayDate": "Sep 28, 2025",
-          "monthLabel": "Sep, 2025",
-          "lat": 46.419,
-          "lon": 9.2338,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "displayDate": "Oct 01, 2025",
+          "monthLabel": "Oct, 2025",
+          "lat": 46.5874,
+          "lon": 7.9605,
+          "camera": "NIKON Z f",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#3174C6",
-            "#243947",
-            "#4386D9",
-            "#525F65",
-            "#8B9EB6"
+            "#73B2F4",
+            "#93A2AC",
+            "#263035",
+            "#647783",
+            "#CAD5E5"
           ]
         },
         {
           "src": "photos/j-swiss-3.jpg",
-          "displayDate": "Oct 01, 2025",
+          "displayDate": "Oct 02, 2025",
           "monthLabel": "Oct, 2025",
-          "lat": 46.6081,
-          "lon": 7.9416,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 46.5874,
+          "lon": 7.9605,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#677E97",
-            "#415B77",
-            "#93A2AF",
-            "#252D30",
-            "#C9D4DA"
+            "#92B8CF",
+            "#BCD0E7",
+            "#223C48",
+            "#6C8180",
+            "#DCEEF9"
           ]
         },
         {
           "src": "photos/j-swiss-4.jpg",
-          "displayDate": "Oct 02, 2025",
-          "monthLabel": "Oct, 2025",
-          "lat": 46.7548,
-          "lon": 8.0281,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "displayDate": "Sep 29, 2025",
+          "monthLabel": "Sep, 2025",
+          "lat": 46.5874,
+          "lon": 7.9605,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 400",
           "palette": [
-            "#216072",
-            "#347491",
-            "#417EBB",
-            "#114A54",
-            "#67A6E2"
+            "#485C3E",
+            "#7BAB4F",
+            "#2F3F2B",
+            "#697D62",
+            "#A6AC9F"
           ]
         },
         {
           "src": "photos/j-swiss-5.jpg",
-          "displayDate": "Oct 01, 2025",
-          "monthLabel": "Oct, 2025",
-          "lat": 46.6244,
-          "lon": 8.0286,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "displayDate": "Sep 29, 2025",
+          "monthLabel": "Sep, 2025",
+          "lat": 46.5874,
+          "lon": 7.9605,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#507196",
-            "#192623",
-            "#354739",
-            "#8699AC",
-            "#CCD3D4"
+            "#D9E3F2",
+            "#657452",
+            "#B7C5C7",
+            "#838987",
+            "#332E26"
+          ]
+        },
+        {
+          "src": "photos/j-swiss-6.jpg",
+          "displayDate": "Oct 02, 2025",
+          "monthLabel": "Oct, 2025",
+          "lat": 46.5874,
+          "lon": 7.9605,
+          "camera": "NIKON Z f",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
+          "palette": [
+            "#3D6179",
+            "#7199D3",
+            "#5B5E57",
+            "#86878F",
+            "#323B34"
           ]
         }
       ]
@@ -1175,119 +1209,119 @@
       "lat": 43.9528,
       "lon": 4.8003,
       "src": "photos/j-provence.jpg",
-      "camera": "iPhone 14 Pro",
-      "aperture": "f/2.8",
-      "iso": "ISO 32",
+      "camera": "NIKON Z f",
+      "aperture": "f/8.0",
+      "iso": "ISO 100",
       "palette": [
-        "#C1D3E0",
-        "#585846",
-        "#B0BBB8",
-        "#2A301E",
-        "#8D8673"
+        "#2F6CB7",
+        "#95857F",
+        "#5A6260",
+        "#3C462A",
+        "#BCB0A9"
       ],
-      "accent": "#C1D3E0",
+      "accent": "#2F6CB7",
       "section": "journeys",
       "gallery": [
         {
           "src": "photos/j-provence.jpg",
-          "displayDate": "Oct 03, 2025",
+          "displayDate": "Oct 06, 2025",
           "monthLabel": "Oct, 2025",
           "lat": 43.9528,
           "lon": 4.8003,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "camera": "NIKON Z f",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#C1D3E0",
-            "#585846",
-            "#B0BBB8",
-            "#2A301E",
-            "#8D8673"
+            "#2F6CB7",
+            "#95857F",
+            "#5A6260",
+            "#3C462A",
+            "#BCB0A9"
           ]
         },
         {
           "src": "photos/j-provence-2.jpg",
           "displayDate": "Oct 05, 2025",
           "monthLabel": "Oct, 2025",
-          "lat": 43.5443,
-          "lon": 7.1296,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 43.9528,
+          "lon": 4.8003,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#827E73",
-            "#B08F61",
-            "#DC893A",
-            "#575B5C",
-            "#221F1E"
+            "#113D5F",
+            "#568DC1",
+            "#496482",
+            "#93AAC3",
+            "#837E7C"
           ]
         },
         {
           "src": "photos/j-provence-3.jpg",
-          "displayDate": "Oct 05, 2025",
+          "displayDate": "Oct 04, 2025",
           "monthLabel": "Oct, 2025",
-          "lat": 43.5534,
-          "lon": 7.1427,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 43.9528,
+          "lon": 4.8003,
+          "camera": "NIKON Z f",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#496C8E",
-            "#6BABDB",
-            "#7F9EB7",
-            "#1F2831",
-            "#A8C0CE"
+            "#698CAE",
+            "#554B28",
+            "#29260E",
+            "#977452",
+            "#CAA885"
           ]
         },
         {
           "src": "photos/j-provence-4.jpg",
-          "displayDate": "Oct 05, 2025",
+          "displayDate": "Oct 06, 2025",
           "monthLabel": "Oct, 2025",
-          "lat": 43.5547,
-          "lon": 7.1354,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 43.9528,
+          "lon": 4.8003,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#5DA5E3",
-            "#3C6886",
-            "#5184A9",
-            "#8DC6EA",
-            "#323323"
+            "#51616B",
+            "#D9DFE1",
+            "#1A2127",
+            "#D9C8CA",
+            "#A0ACC1"
           ]
         },
         {
           "src": "photos/j-provence-5.jpg",
           "displayDate": "Oct 06, 2025",
           "monthLabel": "Oct, 2025",
-          "lat": 43.7311,
-          "lon": 7.421,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 43.9528,
+          "lon": 4.8003,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#003D83",
-            "#044C96",
-            "#CABDA6",
-            "#266CBC",
-            "#625A52"
+            "#E1E1E1",
+            "#EFEFEF",
+            "#CDCDCD",
+            "#060606",
+            "#A3A3A3"
           ]
         },
         {
           "src": "photos/j-provence-6.jpg",
-          "displayDate": "Oct 04, 2025",
+          "displayDate": "Oct 05, 2025",
           "monthLabel": "Oct, 2025",
-          "lat": 43.9087,
-          "lon": 5.1982,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 43.9528,
+          "lon": 4.8003,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#225A9E",
-            "#3E3E25",
-            "#588ECD",
-            "#787157",
-            "#B0AA9A"
+            "#608ABC",
+            "#1D3E60",
+            "#161722",
+            "#3E5A78",
+            "#B9BEC2"
           ]
         }
       ]
@@ -1414,85 +1448,102 @@
       "lat": 36.103,
       "lon": 101.7797,
       "src": "photos/j-qinghai.jpg",
-      "camera": "iPhone 14 Pro",
-      "aperture": "f/2.8",
-      "iso": "ISO 32",
+      "camera": "NIKON Z f",
+      "aperture": "f/4.0",
+      "iso": "ISO 100",
       "palette": [
-        "#608BB7",
-        "#776668",
-        "#ACBECE",
-        "#9C949D",
-        "#3D3743"
+        "#27380F",
+        "#8DA4BD",
+        "#608CBF",
+        "#6B737C",
+        "#B5C3D1"
       ],
-      "accent": "#608BB7",
+      "accent": "#27380F",
       "section": "journeys",
       "gallery": [
         {
           "src": "photos/j-qinghai.jpg",
-          "displayDate": "Jun 18, 2026",
+          "displayDate": "Jun 19, 2026",
           "monthLabel": "Jun, 2026",
           "lat": 36.103,
           "lon": 101.7797,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "camera": "NIKON Z f",
+          "aperture": "f/4.0",
+          "iso": "ISO 100",
           "palette": [
-            "#608BB7",
-            "#776668",
-            "#ACBECE",
-            "#9C949D",
-            "#3D3743"
+            "#27380F",
+            "#8DA4BD",
+            "#608CBF",
+            "#6B737C",
+            "#B5C3D1"
           ]
         },
         {
           "src": "photos/j-qinghai-2.jpg",
           "displayDate": "Jun 18, 2026",
           "monthLabel": "Jun, 2026",
-          "lat": 36.1334,
-          "lon": 101.8116,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 36.103,
+          "lon": 101.7797,
+          "camera": "NIKON Z f",
+          "aperture": "f/6.3",
+          "iso": "ISO 100",
           "palette": [
-            "#5188A1",
-            "#4F8ECC",
-            "#CBD6DE",
-            "#403F4F",
-            "#625C60"
+            "#578ED3",
+            "#4E553D",
+            "#C1D1E7",
+            "#20231C",
+            "#8C7B72"
           ]
         },
         {
           "src": "photos/j-qinghai-3.jpg",
           "displayDate": "Jun 18, 2026",
           "monthLabel": "Jun, 2026",
-          "lat": 36.1393,
-          "lon": 101.7742,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 36.103,
+          "lon": 101.7797,
+          "camera": "NIKON Z f",
+          "aperture": "f/8.0",
+          "iso": "ISO 100",
           "palette": [
-            "#93A8B8",
-            "#BACEE0",
-            "#686461",
-            "#7F898B",
-            "#232D2C"
+            "#36708F",
+            "#8C8988",
+            "#28595B",
+            "#A59795",
+            "#727973"
           ]
         },
         {
           "src": "photos/j-qinghai-4.jpg",
+          "displayDate": "Jun 18, 2026",
+          "monthLabel": "Jun, 2026",
+          "lat": 36.103,
+          "lon": 101.7797,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
+          "palette": [
+            "#A9D9EF",
+            "#ECF4F7",
+            "#BEB2A6",
+            "#93B6C6",
+            "#484141"
+          ]
+        },
+        {
+          "src": "photos/j-qinghai-5.jpg",
           "displayDate": "Jun 19, 2026",
           "monthLabel": "Jun, 2026",
-          "lat": 35.8562,
-          "lon": 101.9642,
-          "camera": "iPhone 14 Pro",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 36.103,
+          "lon": 101.7797,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#515A2F",
-            "#978F1B",
-            "#7F8D9C",
-            "#A8AEB2",
-            "#B9C8D2"
+            "#AFB9D4",
+            "#788D6A",
+            "#95A783",
+            "#BAB6A8",
+            "#4C5659"
           ]
         }
       ]
@@ -1508,102 +1559,102 @@
       "lat": 33.2436,
       "lon": 126.5608,
       "src": "photos/j-jeju.jpg",
-      "camera": "iPhone 18 Pro Max",
-      "aperture": "f/2.8",
-      "iso": "ISO 32",
+      "camera": "NIKON Z f",
+      "aperture": "f/5.6",
+      "iso": "ISO 100",
       "palette": [
-        "#192833",
-        "#2F3F43",
-        "#B7BF8D",
-        "#515E5C",
-        "#7F8871"
+        "#81A9D4",
+        "#6A9ED7",
+        "#2E577C",
+        "#283226",
+        "#647178"
       ],
-      "accent": "#192833",
+      "accent": "#81A9D4",
       "section": "journeys",
       "gallery": [
         {
           "src": "photos/j-jeju.jpg",
-          "displayDate": "Oct 03, 2026",
+          "displayDate": "Oct 05, 2026",
           "monthLabel": "Oct, 2026",
           "lat": 33.2436,
           "lon": 126.5608,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#192833",
-            "#2F3F43",
-            "#B7BF8D",
-            "#515E5C",
-            "#7F8871"
+            "#81A9D4",
+            "#6A9ED7",
+            "#2E577C",
+            "#283226",
+            "#647178"
           ]
         },
         {
           "src": "photos/j-jeju-2.jpg",
-          "displayDate": "Oct 06, 2026",
+          "displayDate": "Oct 03, 2026",
           "monthLabel": "Oct, 2026",
-          "lat": 33.2309,
-          "lon": 126.5157,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/1.6",
-          "iso": "ISO 50",
+          "lat": 33.2436,
+          "lon": 126.5608,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.0",
+          "iso": "ISO 100",
           "palette": [
-            "#384F6C",
-            "#A3BCDB",
-            "#6382A6",
-            "#0F131B",
-            "#D5E1EF"
+            "#7298C6",
+            "#D5E7F6",
+            "#5F7899",
+            "#A4A2AD",
+            "#42424C"
           ]
         },
         {
           "src": "photos/j-jeju-3.jpg",
-          "displayDate": "Oct 04, 2026",
+          "displayDate": "Oct 05, 2026",
           "monthLabel": "Oct, 2026",
-          "lat": 33.5124,
-          "lon": 126.5261,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/1.8",
-          "iso": "ISO 64",
+          "lat": 33.2436,
+          "lon": 126.5608,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.5",
+          "iso": "ISO 100",
           "palette": [
-            "#5B89D0",
-            "#70A4E7",
-            "#35342F",
-            "#151719",
-            "#5C534C"
+            "#DEE0DF",
+            "#BCB5A6",
+            "#979274",
+            "#746F48",
+            "#452C22"
           ]
         },
         {
           "src": "photos/j-jeju-4.jpg",
-          "displayDate": "Oct 06, 2026",
+          "displayDate": "Oct 05, 2026",
           "monthLabel": "Oct, 2026",
-          "lat": 33.2429,
-          "lon": 126.4116,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/1.8",
-          "iso": "ISO 64",
+          "lat": 33.2436,
+          "lon": 126.5608,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.5",
+          "iso": "ISO 100",
           "palette": [
-            "#4777B1",
-            "#3F554D",
-            "#7CB5EA",
-            "#C5AD99",
-            "#827C6E"
+            "#3C658E",
+            "#85C2F4",
+            "#15283D",
+            "#B5D0E8",
+            "#939397"
           ]
         },
         {
           "src": "photos/j-jeju-5.jpg",
           "displayDate": "Oct 06, 2026",
           "monthLabel": "Oct, 2026",
-          "lat": 33.2413,
-          "lon": 126.4243,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/1.8",
-          "iso": "ISO 80",
+          "lat": 33.2436,
+          "lon": 126.5608,
+          "camera": "NIKON Z f",
+          "aperture": "f/5.6",
+          "iso": "ISO 100",
           "palette": [
-            "#29130B",
-            "#5F3721",
-            "#967B61",
-            "#B1AB9D",
-            "#342E2C"
+            "#0D0E06",
+            "#38532E",
+            "#1C2A19",
+            "#5E7965",
+            "#9BB69D"
           ]
         }
       ]
@@ -1619,17 +1670,17 @@
       "lat": 35.001,
       "lon": 135.7799,
       "src": "photos/j-kyoto-aut.jpg",
-      "camera": "iPhone 18 Pro Max",
-      "aperture": "f/1.8",
+      "camera": "NIKON Z f",
+      "aperture": "f/4.5",
       "iso": "ISO 100",
       "palette": [
-        "#CE442C",
-        "#5D3B35",
-        "#7E5D55",
-        "#371A1E",
-        "#AC9277"
+        "#5E2D1D",
+        "#321E15",
+        "#864228",
+        "#AF5E38",
+        "#DA8752"
       ],
-      "accent": "#CE442C",
+      "accent": "#5E2D1D",
       "section": "journeys",
       "gallery": [
         {
@@ -1638,100 +1689,100 @@
           "monthLabel": "Dec, 2026",
           "lat": 35.001,
           "lon": 135.7799,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/1.8",
+          "camera": "NIKON Z f",
+          "aperture": "f/4.5",
           "iso": "ISO 100",
           "palette": [
-            "#CE442C",
-            "#5D3B35",
-            "#7E5D55",
-            "#371A1E",
-            "#AC9277"
+            "#5E2D1D",
+            "#321E15",
+            "#864228",
+            "#AF5E38",
+            "#DA8752"
           ]
         },
         {
           "src": "photos/j-kyoto-aut-2.jpg",
           "displayDate": "Dec 05, 2026",
           "monthLabel": "Dec, 2026",
-          "lat": 34.9992,
-          "lon": 135.7797,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/2.2",
-          "iso": "ISO 50",
+          "lat": 35.001,
+          "lon": 135.7799,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.5",
+          "iso": "ISO 100",
           "palette": [
-            "#692F25",
-            "#963B38",
-            "#351910",
-            "#9C6475",
-            "#AFA5BB"
+            "#DF845E",
+            "#AC7957",
+            "#3B2C1A",
+            "#6A5141",
+            "#B8B0B1"
           ]
         },
         {
           "src": "photos/j-kyoto-aut-3.jpg",
           "displayDate": "Dec 05, 2026",
           "monthLabel": "Dec, 2026",
-          "lat": 34.9999,
-          "lon": 135.7794,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/2.8",
-          "iso": "ISO 32",
+          "lat": 35.001,
+          "lon": 135.7799,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.5",
+          "iso": "ISO 100",
           "palette": [
-            "#89BEF1",
-            "#7DAEDF",
-            "#9DCFF8",
-            "#0E0E11",
-            "#65675A"
+            "#0A0402",
+            "#371A12",
+            "#913B29",
+            "#B67967",
+            "#CBC6D4"
           ]
         },
         {
           "src": "photos/j-kyoto-aut-4.jpg",
           "displayDate": "Dec 05, 2026",
           "monthLabel": "Dec, 2026",
-          "lat": 34.9773,
-          "lon": 135.7794,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/1.8",
-          "iso": "ISO 125",
+          "lat": 35.001,
+          "lon": 135.7799,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.5",
+          "iso": "ISO 100",
           "palette": [
-            "#130F0D",
-            "#7A4827",
-            "#4C311D",
-            "#2A1B13",
-            "#C96F27"
+            "#D14336",
+            "#6B5737",
+            "#9C7F5C",
+            "#3C311C",
+            "#CF9C8E"
           ]
         },
         {
           "src": "photos/j-kyoto-aut-5.jpg",
           "displayDate": "Dec 05, 2026",
           "monthLabel": "Dec, 2026",
-          "lat": 34.9737,
-          "lon": 135.7795,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/2.2",
-          "iso": "ISO 250",
+          "lat": 35.001,
+          "lon": 135.7799,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.5",
+          "iso": "ISO 100",
           "palette": [
-            "#895D37",
-            "#2B0D05",
-            "#481E0C",
-            "#AB8C69",
-            "#A6B6BC"
+            "#442210",
+            "#80411E",
+            "#0D0808",
+            "#D4713E",
+            "#444141"
           ]
         },
         {
           "src": "photos/j-kyoto-aut-6.jpg",
-          "displayDate": "Dec 06, 2026",
+          "displayDate": "Dec 05, 2026",
           "monthLabel": "Dec, 2026",
-          "lat": 35.0443,
-          "lon": 135.8033,
-          "camera": "iPhone 18 Pro Max",
-          "aperture": "f/1.8",
-          "iso": "ISO 400",
+          "lat": 35.001,
+          "lon": 135.7799,
+          "camera": "NIKON Z f",
+          "aperture": "f/4.5",
+          "iso": "ISO 100",
           "palette": [
-            "#B0726D",
-            "#6E455A",
-            "#2B1D32",
-            "#CFB3AA",
-            "#8D7EBE"
+            "#24331D",
+            "#394633",
+            "#566444",
+            "#788466",
+            "#B1B7A6"
           ]
         }
       ]
