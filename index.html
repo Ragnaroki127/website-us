@@ -1040,14 +1040,14 @@
       top: -120px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1100px;
-      height: 760px;
+      width: 1200px;
+      height: 820px;
       border-radius: 50%;
       background: radial-gradient(circle, var(--ambient-color) 0%, rgba(0, 0, 0, 0) 68%);
-      opacity: 0.24;
-      filter: blur(60px);
+      opacity: 0.28;
+      filter: blur(70px);
       pointer-events: none;
-      transition: background 0.9s var(--ease-apple), opacity 0.6s ease;
+      transition: background 0.7s var(--ease-apple), opacity 0.5s ease;
     }
 
     .section-colors .section-eyebrow {
@@ -1064,141 +1064,339 @@
       color: var(--ink-dark-muted);
     }
 
-    .colors-spectrum-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 40px;
+    /* Interactive Spectrum Ribbon */
+    .spectrum-shell {
       position: relative;
-      z-index: 2;
-    }
-
-    .spectrum-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
+      z-index: 3;
+      margin-bottom: 28px;
+      padding: 14px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 12px;
-      font-weight: 500;
-      color: rgba(245, 245, 247, 0.85);
-      transition: all 0.25s var(--ease-apple);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
 
-    .spectrum-chip:hover,
-    .spectrum-chip.active {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.35);
-      color: #ffffff;
+    .spectrum-ribbon {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      height: 88px;
+      width: 100%;
+      user-select: none;
+      touch-action: none;
     }
 
-    .spectrum-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .colors-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+    .spectrum-bar {
       position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: flex 0.35s var(--ease-apple), transform 0.35s var(--ease-apple), box-shadow 0.35s ease, border-color 0.25s ease;
+      overflow: visible;
+    }
+
+    .spectrum-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.22) 100%);
+      pointer-events: none;
+    }
+
+    .spectrum-bar:hover {
+      flex: 2.1;
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.55);
+      z-index: 4;
+    }
+
+    .spectrum-bar.active {
+      flex: 2.7;
+      transform: translateY(-6px);
+      border-color: #ffffff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 255, 255, 0.75);
+      z-index: 5;
+    }
+
+    .spectrum-bar-dot {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      transition: transform 0.28s var(--ease-apple);
       z-index: 2;
     }
 
-    .color-card {
-      background: var(--bg-dark-card);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.5s var(--ease-apple), border-color 0.4s ease, box-shadow 0.5s var(--ease-apple);
+    .spectrum-bar.active .spectrum-bar-dot {
+      transform: translateX(-50%) scale(1);
     }
 
-    .color-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255, 255, 255, 0.24);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+    .spectrum-bar-tip {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 22, 25, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f5f5f7;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-apple);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      z-index: 20;
     }
 
-    .color-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #0b0b0d;
+    .spectrum-bar:hover .spectrum-bar-tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    .color-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-      transition: transform 0.85s var(--ease-apple);
-    }
-
-    .color-card:hover .color-img-wrap img {
-      transform: scale(1.05);
-    }
-
-    .color-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
-    }
-
-    .color-header {
+    .spectrum-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 2px 4px 0;
+      font-size: 12px;
+      color: rgba(245, 245, 247, 0.65);
     }
 
-    .color-name {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    .spectrum-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spectrum-active-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+
+    .spectrum-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spectrum-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #f5f5f7;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s var(--ease-apple);
     }
 
-    .color-family {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+    .spectrum-step-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(1.06);
+    }
+
+    .spectrum-counter {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11.5px;
+      color: rgba(245, 245, 247, 0.72);
+      min-width: 52px;
+      text-align: center;
+    }
+
+    /* Featured Color Photo Inspector */
+    .color-inspector {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) 360px;
+      background: var(--bg-dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.6);
+    }
+
+    .ci-stage {
+      position: relative;
+      background: #08080a;
+      height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .ci-stage-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, var(--ambient-color) 0%, rgba(0, 0, 0, 0) 72%);
+      opacity: 0.16;
+      pointer-events: none;
+      transition: background 0.6s var(--ease-apple);
+    }
+
+    .ci-stage img {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.28s ease, transform 0.6s var(--ease-apple);
+    }
+
+    .ci-stage:hover img {
+      transform: scale(1.015);
+    }
+
+    .ci-stage img.fading {
+      opacity: 0.2;
+    }
+
+    .ci-zoom-pill {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      z-index: 2;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 18, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(245, 245, 247, 0.88);
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-apple);
+      pointer-events: none;
+    }
+
+    .ci-stage:hover .ci-zoom-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ci-panel {
+      padding: 28px 26px;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .ci-pigment-card {
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: background 0.45s var(--ease-apple);
+    }
+
+    .ci-pigment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ci-family-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+    }
+
+    .ci-hex-copy {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .ci-hex-copy:hover {
+      background: rgba(255, 255, 255, 0.32);
+      transform: scale(1.04);
+    }
+
+    .ci-name {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: #ffffff;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .ci-caption {
+      font-size: 14.5px;
+      line-height: 1.55;
       color: rgba(245, 245, 247, 0.78);
     }
 
-    .color-caption {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--ink-dark-muted);
+    .ci-section-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #86868b;
+      margin-bottom: 8px;
     }
 
     .palette-strip {
       display: flex;
       gap: 6px;
-      margin-top: auto;
-      padding-top: 6px;
     }
 
     .swatch-pill {
       flex: 1;
-      height: 28px;
-      border-radius: 8px;
+      height: 34px;
+      border-radius: 10px;
       position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       transition: transform 0.25s var(--ease-apple), flex 0.3s var(--ease-apple);
       display: flex;
       align-items: center;
@@ -1207,7 +1405,7 @@
     }
 
     .swatch-pill:hover {
-      flex: 1.9;
+      flex: 2.1;
       transform: translateY(-2px);
     }
 
@@ -1225,13 +1423,45 @@
       opacity: 1;
     }
 
-    .color-meta {
+    .ci-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+    }
+
+    .ci-spec-row {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: #6e6e73;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 12px;
+    }
+
+    .ci-spec-k { color: #86868b; }
+    .ci-spec-v { color: #f5f5f7; text-align: right; font-weight: 500; }
+
+    .ci-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .ci-open-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f5f5f7;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s ease, transform 0.2s var(--ease-apple);
+    }
+
+    .ci-open-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
     }
 
     /* ===== SECTION 3: STORIES (Portraits of the Two of Us) ===== */
@@ -1590,7 +1820,9 @@
       .journeys-grid { grid-template-columns: repeat(6, 1fr); }
       .journey-card, .journey-card.span-5, .journey-card.span-6, .journey-card.span-7 { grid-column: span 3; height: 430px; }
       .journey-card.home-card { grid-column: span 6; height: 380px; }
-      .colors-grid { grid-template-columns: repeat(2, 1fr); }
+      .color-inspector { grid-template-columns: 1fr; }
+      .ci-stage { height: 440px; padding: 20px; }
+      .ci-panel { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.08); }
       .stories-masonry { column-count: 2; }
       .lb-shell { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
       .lb-stage { height: 55vh; }
@@ -1606,7 +1838,11 @@
       .journey-card.home-card { grid-column: span 1; height: auto; flex-direction: column; }
       .journey-card.home-card .journey-img-wrap { flex: 0 0 auto; height: 240px; }
       .journey-card.home-card .journey-body { padding: 20px 22px; }
-      .colors-grid { grid-template-columns: 1fr; }
+      .spectrum-ribbon { flex-wrap: wrap; height: auto; gap: 5px; }
+      .spectrum-bar { flex: 0 0 calc((100% - 55px) / 12); height: 44px; border-radius: 8px; }
+      .spectrum-bar:hover, .spectrum-bar.active { flex: 0 0 calc((100% - 55px) / 12); transform: scale(1.12); }
+      .spectrum-bar-tip { display: none; }
+      .ci-stage { height: 340px; padding: 14px; }
       .stories-masonry { column-count: 1; }
       .lb-prev, .lb-next { display: none; }
     }
@@ -1687,11 +1923,11 @@
             <p class="pillar-desc">Moments defined by pigment and light — scarlet lacquer, ginkgo gold, bamboo jade, and twilight cobalt.</p>
           </div>
           <div class="pillar-thumbs">
-            <img src="photos/c-scarlet.jpg" alt="Scarlet" loading="lazy" />
-            <img src="photos/c-ginkgo.jpg" alt="Ginkgo Gold" loading="lazy" />
-            <img src="photos/c-bluehour.jpg" alt="Twilight Indigo" loading="lazy" />
+            <img src="photos/colors/col-01.jpg" alt="Scarlet" loading="lazy" />
+            <img src="photos/colors/col-06.jpg" alt="Ginkgo Gold" loading="lazy" />
+            <img src="photos/colors/col-16.jpg" alt="Twilight Cerulean" loading="lazy" />
           </div>
-          <span class="pillar-link">9 chromatic studies &rsaquo;</span>
+          <span class="pillar-link">24 chromatic studies &rsaquo;</span>
         </a>
 
         <a href="#stories" class="pillar-card reveal">
@@ -1783,11 +2019,49 @@
       <div class="section-header reveal">
         <div class="section-eyebrow">Colors</div>
         <h2 class="section-title">The spectrum we saw.</h2>
-        <p class="section-lead">Nine photographs with unmistakable chromatic character. Hover a frame to shift the ambient light, or tap any swatch to copy its exact extracted HEX pigment.</p>
+        <p class="section-lead">Twenty-four photographs arranged by dominant pigment. Tap or glide across any color in the spectrum to inspect its frame.</p>
       </div>
 
-      <div class="colors-spectrum-bar reveal" id="colors-bar"></div>
-      <div class="colors-grid" id="colors-grid"></div>
+      <div class="spectrum-shell reveal">
+        <div class="spectrum-ribbon" id="spectrum-ribbon" role="listbox" aria-label="Color spectrum"></div>
+        <div class="spectrum-footer">
+          <div class="spectrum-hint">
+            <span class="spectrum-active-dot" id="spectrum-active-dot"></span>
+            <span id="spectrum-active-label">Click or scrub any swatch to inspect</span>
+          </div>
+          <div class="spectrum-controls">
+            <button class="spectrum-step-btn" id="spectrum-prev" aria-label="Previous color">&#8249;</button>
+            <span class="spectrum-counter" id="spectrum-counter">1 / 24</span>
+            <button class="spectrum-step-btn" id="spectrum-next" aria-label="Next color">&#8250;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="color-inspector reveal" id="color-inspector">
+        <div class="ci-stage" id="ci-stage">
+          <div class="ci-stage-glow"></div>
+          <img id="ci-img" src="" alt="" />
+          <span class="ci-zoom-pill">Click to inspect fullscreen</span>
+        </div>
+        <aside class="ci-panel">
+          <div class="ci-pigment-card" id="ci-pigment-card">
+            <div class="ci-pigment-top">
+              <span class="ci-family-badge" id="ci-family"></span>
+              <button class="ci-hex-copy" id="ci-hex-btn" title="Copy primary HEX"></button>
+            </div>
+            <h3 class="ci-name" id="ci-name"></h3>
+          </div>
+          <p class="ci-caption" id="ci-caption"></p>
+          <div>
+            <div class="ci-section-lbl">Extracted Palette · Tap to copy</div>
+            <div class="palette-strip" id="ci-palette"></div>
+          </div>
+          <div class="ci-specs" id="ci-specs"></div>
+          <div class="ci-actions">
+            <button class="ci-open-btn" id="ci-open-lb">Inspect Fullscreen</button>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -1839,8 +2113,10 @@
 
   <script src="world-data.js"></script>
   <script src="china-provinces.js"></script>
+  <script src="color-db.js"></script>
   <script>
-    const DATA = {"hero": [{"id": "hero-wedding", "tag": "HERO_NEW", "title": "LOVE & FRIENDSHIP", "subtitle": "Haoxin & Yimeng · 2019 to NOW", "place": "Wedding Portrait", "caption": "From our first summer in 2019 to forever.", "uuid": "019FB64D-8365-4512-8DBF-87A07876C3B4", "section": "hero", "origWidth": 5472, "origHeight": 3648, "isoDate": "2026-10-11", "displayDate": "Oct 11, 2026", "year": 2026, "monthYear": "October 2026", "lat": null, "lon": null, "camera": "Canon EOS R6", "lens": "Canon EF 70-200mm f/2.8L IS II USM", "aperture": "f/3.2", "iso": "ISO 200", "src": "photos/hero-wedding.jpg", "webWidth": 2600, "webHeight": 1733, "aspect": 1.5003, "palette": ["#8BA3CE", "#182D4C", "#42638C", "#D5C4DA", "#141D2D"], "accent": "#42638C", "origFilename": "a50e6038ap628cf49942df8b66819b3b.jpg"}], "journeys": [{"id": "j-beijing", "isHome": true, "place": "Beijing", "country": "Home", "displayDate": "2022–Now", "year": 2022, "caption": "Place we call home for now.", "lat": 39.9042, "lon": 116.4074, "src": "photos/j-beijing.jpg", "camera": "NIKON Z 6_2", "aperture": "f/11.0", "iso": "ISO 100", "palette": ["#1F130D", "#442117", "#070606", "#694942", "#8D979B"], "accent": "#1F130D", "section": "journeys", "gallery": [{"src": "photos/j-beijing.jpg", "displayDate": "Jun 21, 2023", "monthLabel": "Jun, 2023", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z 6_2", "aperture": "f/11.0", "iso": "ISO 100", "palette": ["#1F130D", "#442117", "#070606", "#694942", "#8D979B"]}, {"src": "photos/j-beijing-2.jpg", "displayDate": "Oct 26, 2025", "monthLabel": "Oct, 2025", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z f", "aperture": "f/2.8", "iso": "ISO 400", "palette": ["#5F647E", "#3C3D48", "#C4904D", "#88694A", "#AF9E80"]}, {"src": "photos/j-beijing-3.jpg", "displayDate": "Nov 16, 2024", "monthLabel": "Nov, 2024", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z f", "aperture": "f/2.8", "iso": "ISO 100", "palette": ["#524536", "#81653B", "#342A1C", "#AE916A", "#DCC1A3"]}, {"src": "photos/j-beijing-4.jpg", "displayDate": "Oct 28, 2023", "monthLabel": "Oct, 2023", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z 6_2", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#CEAA32", "#8A7645", "#575238", "#A89786", "#2A2C1B"]}, {"src": "photos/j-beijing-5.jpg", "displayDate": "Apr 18, 2025", "monthLabel": "Apr, 2025", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z f", "aperture": "f/5.0", "iso": "ISO 400", "palette": ["#101B08", "#2A371B", "#4D573F", "#DAD9DE", "#888B82"]}, {"src": "photos/j-beijing-6.jpg", "displayDate": "May 10, 2026", "monthLabel": "May, 2026", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#578ED5", "#71ADEB", "#282221", "#707B81", "#A9C7DF"]}, {"src": "photos/j-beijing-7.jpg", "displayDate": "Jan 05, 2025", "monthLabel": "Jan, 2025", "lat": 39.9398, "lon": 116.3798, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#C8CACA", "#E0E1E1", "#2E2F30", "#ADAFAF", "#6E6F70"]}, {"src": "photos/j-beijing-8.jpg", "displayDate": "Nov 15, 2026", "monthLabel": "Nov, 2026", "lat": 40.0529, "lon": 116.1057, "camera": "iPhone 18 Pro Max", "aperture": "f/2.8", "iso": "ISO 100", "palette": ["#E09F30", "#B27726", "#3E2220", "#191720", "#774D3D"]}]}, {"id": "j-dali", "isHome": false, "place": "Dali, Yunnan", "country": "China", "displayDate": "May, 2023", "year": 2023, "caption": "Slow lake winds, ancient pagodas, and mountain light across western Yunnan.", "lat": 25.7735, "lon": 100.15, "src": "photos/j-dali.jpg", "camera": "iPhone 14 Pro", "aperture": "f/2.2", "iso": "ISO 40", "palette": ["#4A504D", "#707B80", "#262928", "#9DA5A4", "#CBCDC4"], "accent": "#4A504D", "section": "journeys", "gallery": [{"src": "photos/j-dali.jpg", "displayDate": "May 01, 2023", "monthLabel": "May, 2023", "lat": 25.7735, "lon": 100.15, "camera": "iPhone 14 Pro", "aperture": "f/2.2", "iso": "ISO 40", "palette": ["#4A504D", "#707B80", "#262928", "#9DA5A4", "#CBCDC4"]}, {"src": "photos/j-dali-2.jpg", "displayDate": "May 01, 2023", "monthLabel": "May, 2023", "lat": 25.822, "lon": 100.1505, "camera": "iPhone 14 Pro", "aperture": "f/2.2", "iso": "ISO 50", "palette": ["#577CA5", "#93A6B6", "#2E3440", "#44536B", "#CCD4D6"]}, {"src": "photos/j-dali-3.jpg", "displayDate": "May 01, 2023", "monthLabel": "May, 2023", "lat": 25.8541, "lon": 100.1374, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#927550", "#C8AE7E", "#6B7F92", "#97A4AE", "#453F3A"]}, {"src": "photos/j-dali-4.jpg", "displayDate": "Apr 30, 2023", "monthLabel": "Apr, 2023", "lat": 25.6456, "lon": 100.1438, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 64", "palette": ["#47493B", "#64654E", "#868165", "#262829", "#A9AAA1"]}, {"src": "photos/j-dali-5.jpg", "displayDate": "Apr 29, 2023", "monthLabel": "Apr, 2023", "lat": 25.7081, "lon": 100.1444, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#242F0E", "#7D94A8", "#6F899D", "#50483B", "#84745F"]}, {"src": "photos/j-dali-6.jpg", "displayDate": "Apr 29, 2023", "monthLabel": "Apr, 2023", "lat": 25.709, "lon": 100.1495, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#113D6D", "#09294F", "#15260F", "#4F7AA3", "#5D5149"]}]}, {"id": "j-tokyo", "isHome": false, "place": "Tokyo", "country": "Japan", "displayDate": "Oct, 2023", "year": 2023, "caption": "Electric twilight skylines, quiet palace bridges, and vibrant city streets.", "lat": 35.6608, "lon": 139.7287, "src": "photos/j-tokyo.jpg", "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 125", "palette": ["#A8B1BE", "#E6D8CC", "#858A90", "#606269", "#2F3940"], "accent": "#A8B1BE", "section": "journeys", "gallery": [{"src": "photos/j-tokyo.jpg", "displayDate": "Oct 06, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 125", "palette": ["#A8B1BE", "#E6D8CC", "#858A90", "#606269", "#2F3940"]}, {"src": "photos/j-tokyo-2.jpg", "displayDate": "Oct 02, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/4.0", "iso": "ISO 100", "palette": ["#4B4B4E", "#6E7074", "#2D2C2B", "#8998A6", "#D1D0CF"]}, {"src": "photos/j-tokyo-3.jpg", "displayDate": "Oct 02, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/4.0", "iso": "ISO 100", "palette": ["#C6C9D4", "#A7AFBE", "#4E4E48", "#807C70", "#242622"]}, {"src": "photos/j-tokyo-4.jpg", "displayDate": "Oct 05, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#464748", "#717172", "#2E2E2B", "#171511", "#D4DBE2"]}, {"src": "photos/j-tokyo-5.jpg", "displayDate": "Oct 02, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/7.1", "iso": "ISO 100", "palette": ["#473931", "#2A292B", "#090909", "#8A6040", "#EEC67C"]}, {"src": "photos/j-tokyo-6.jpg", "displayDate": "Oct 02, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#09171E", "#060C11", "#2B2F2D", "#5C5850", "#90999A"]}]}, {"id": "j-osaka", "isHome": false, "place": "Osaka & Kansai", "country": "Japan", "displayDate": "Apr, 2024", "year": 2024, "caption": "Springtime castles, cherry blossom paths, and timeless temple gardens.", "lat": 34.6853, "lon": 135.5318, "src": "photos/j-osaka.jpg", "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#4A481F", "#2A2A12", "#655C39", "#A0AABE", "#A8936B"], "accent": "#4A481F", "section": "journeys", "gallery": [{"src": "photos/j-osaka.jpg", "displayDate": "Apr 06, 2024", "monthLabel": "Apr, 2024", "lat": 34.6853, "lon": 135.5318, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#4A481F", "#2A2A12", "#655C39", "#A0AABE", "#A8936B"]}, {"src": "photos/j-osaka-2.jpg", "displayDate": "Apr 06, 2024", "monthLabel": "Apr, 2024", "lat": 34.6853, "lon": 135.5318, "camera": "NIKON Z 6_2", "aperture": "f/1.8", "iso": "ISO 400", "palette": ["#080603", "#201910", "#4B3928", "#8A6F62", "#C5B5B1"]}, {"src": "photos/j-osaka-3.jpg", "displayDate": "Apr 07, 2024", "monthLabel": "Apr, 2024", "lat": 34.8888, "lon": 135.8135, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#454134", "#2C231A", "#A4C2E1", "#615C5A", "#81807B"]}, {"src": "photos/j-osaka-4.jpg", "displayDate": "Apr 06, 2024", "monthLabel": "Apr, 2024", "lat": 34.6853, "lon": 135.5318, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 800", "palette": ["#242F24", "#161B14", "#354B2E", "#62894E", "#C4D6B8"]}, {"src": "photos/j-osaka-5.jpg", "displayDate": "Apr 05, 2024", "monthLabel": "Apr, 2024", "lat": 34.9931, "lon": 135.7837, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 800", "palette": ["#1A1F10", "#414529", "#6E6D3F", "#8D8A86", "#D2D2DC"]}, {"src": "photos/j-osaka-6.jpg", "displayDate": "Apr 08, 2024", "monthLabel": "Apr, 2024", "lat": 34.6853, "lon": 135.5318, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#796E72", "#C3C8D4", "#B0B5C4", "#4E4643", "#95919A"]}]}, {"id": "j-datong", "isHome": false, "place": "Datong, Shanxi", "country": "China", "displayDate": "Jun, 2024", "year": 2024, "caption": "Centuries of carved timber pagodas, glazed dragons, and northern skies.", "lat": 40.0856, "lon": 113.3027, "src": "photos/j-datong.jpg", "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 50", "palette": ["#6F6B67", "#97958E", "#444346", "#B7B3AB", "#DDD7C9"], "accent": "#6F6B67", "section": "journeys", "gallery": [{"src": "photos/j-datong.jpg", "displayDate": "Jun 09, 2024", "monthLabel": "Jun, 2024", "lat": 40.1113, "lon": 113.1306, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 50", "palette": ["#6F6B67", "#97958E", "#444346", "#B7B3AB", "#DDD7C9"]}, {"src": "photos/j-datong-2.jpg", "displayDate": "Jun 09, 2024", "monthLabel": "Jun, 2024", "lat": 39.6618, "lon": 113.716, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#A5917A", "#827160", "#C5B196", "#554B3C", "#221C14"]}, {"src": "photos/j-datong-3.jpg", "displayDate": "Jun 08, 2024", "monthLabel": "Jun, 2024", "lat": 40.0856, "lon": 113.3032, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 125", "palette": ["#4A84BC", "#0E1119", "#61482B", "#CC9637", "#8AADCA"]}, {"src": "photos/j-datong-4.jpg", "displayDate": "Jun 08, 2024", "monthLabel": "Jun, 2024", "lat": 40.0856, "lon": 113.3027, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 640", "palette": ["#004FE7", "#0049DF", "#B9A88C", "#39393E", "#174EC1"]}]}, {"id": "j-sydney", "isHome": false, "place": "Sydney", "country": "Australia", "displayDate": "Sep, 2024", "year": 2024, "caption": "Harbour sails, sandstone sea cliffs, and golden southern-hemisphere sunrises.", "lat": -33.8569, "lon": 151.2153, "src": "photos/j-sydney.jpg", "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#4A5969", "#618CB6", "#8FA4BE", "#2D3338", "#C1C5CC"], "accent": "#4A5969", "section": "journeys", "gallery": [{"src": "photos/j-sydney.jpg", "displayDate": "Sep 30, 2024", "monthLabel": "Sep, 2024", "lat": -33.8569, "lon": 151.2153, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#4A5969", "#618CB6", "#8FA4BE", "#2D3338", "#C1C5CC"]}, {"src": "photos/j-sydney-2.jpg", "displayDate": "Oct 01, 2024", "monthLabel": "Oct, 2024", "lat": -33.8569, "lon": 151.2153, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#0F5782", "#7AB0D6", "#353F33", "#666A6A", "#B3B0AC"]}, {"src": "photos/j-sydney-3.jpg", "displayDate": "Oct 01, 2024", "monthLabel": "Oct, 2024", "lat": -33.8569, "lon": 151.2153, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#85B0DD", "#A5BFDD", "#494A45", "#C5D1E3", "#7D8892"]}, {"src": "photos/j-sydney-4.jpg", "displayDate": "Sep 30, 2024", "monthLabel": "Sep, 2024", "lat": -33.8649, "lon": 151.2173, "camera": "NIKON Z f", "aperture": "f/18.0", "iso": "ISO 100", "palette": ["#A6A6A6", "#C8C8C8", "#191919", "#585858", "#7C7C7C"]}, {"src": "photos/j-sydney-5.jpg", "displayDate": "Oct 01, 2024", "monthLabel": "Oct, 2024", "lat": -33.8569, "lon": 151.2153, "camera": "NIKON Z f", "aperture": "f/4.0", "iso": "ISO 100", "palette": ["#1D2C3D", "#3B4551", "#B5A89C", "#7A7777", "#0A131B"]}, {"src": "photos/j-sydney-6.jpg", "displayDate": "Sep 30, 2024", "monthLabel": "Sep, 2024", "lat": -33.8732, "lon": 151.2061, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#8A8A8A", "#D0D0D0", "#A3A3A3", "#1E1E1E", "#525252"]}]}, {"id": "j-whitsundays", "isHome": false, "place": "Whitsundays", "country": "Australia", "displayDate": "Oct, 2024", "year": 2024, "caption": "Crystal turquoise coves, white coral sandbars, and reef-side days at sea.", "lat": -19.7452, "lon": 149.1828, "src": "photos/j-whitsundays.jpg", "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#094B6E", "#295E8E", "#6196CB", "#376EAB", "#9DC0DE"], "accent": "#094B6E", "section": "journeys", "gallery": [{"src": "photos/j-whitsundays.jpg", "displayDate": "Oct 03, 2024", "monthLabel": "Oct, 2024", "lat": -19.7452, "lon": 149.1828, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#094B6E", "#295E8E", "#6196CB", "#376EAB", "#9DC0DE"]}, {"src": "photos/j-whitsundays-2.jpg", "displayDate": "Oct 04, 2024", "monthLabel": "Oct, 2024", "lat": -20.1951, "lon": 148.9438, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#1C788A", "#4086C7", "#313324", "#646251", "#94BADF"]}, {"src": "photos/j-whitsundays-3.jpg", "displayDate": "Oct 03, 2024", "monthLabel": "Oct, 2024", "lat": -19.7449, "lon": 149.1827, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 100", "palette": ["#6FA1D8", "#B2CCDF", "#212C41", "#AD9B7F", "#527192"]}, {"src": "photos/j-whitsundays-4.jpg", "displayDate": "Oct 04, 2024", "monthLabel": "Oct, 2024", "lat": -20.246, "lon": 149.0201, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#3A3F1F", "#50759C", "#7CA0B8", "#56A4A9", "#A9C0D1"]}]}, {"id": "j-hokkaido", "isHome": false, "place": "Hokkaido", "country": "Japan", "displayDate": "Jun, 2025", "year": 2025, "caption": "Fresh northern greenery, glacial blue ponds, and unhurried early summer days.", "lat": 43.4748, "lon": 142.6388, "src": "photos/j-hokkaido.jpg", "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#D3E1EF", "#3A423F", "#9AABB2", "#191F1D", "#646F68"], "accent": "#D3E1EF", "section": "journeys", "gallery": [{"src": "photos/j-hokkaido.jpg", "displayDate": "Jun 01, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#D3E1EF", "#3A423F", "#9AABB2", "#191F1D", "#646F68"]}, {"src": "photos/j-hokkaido-2.jpg", "displayDate": "Jun 01, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#99C9ED", "#619BD2", "#597270", "#8393A0", "#345433"]}, {"src": "photos/j-hokkaido-3.jpg", "displayDate": "Jun 02, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#4E4F30", "#EBEDF1", "#D7DFE5", "#BCC7D0", "#999B97"]}, {"src": "photos/j-hokkaido-4.jpg", "displayDate": "Jun 01, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#B1C4EE", "#253816", "#4A5946", "#6D7882", "#667D3D"]}, {"src": "photos/j-hokkaido-5.jpg", "displayDate": "Jun 02, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#345D26", "#213B1A", "#557552", "#3D4F47", "#829B9E"]}]}, {"id": "j-swiss", "isHome": false, "place": "Swiss Alps", "country": "Switzerland", "displayDate": "Oct, 2025", "year": 2025, "caption": "High snow-dusted peaks, emerald valleys, and mirror-still alpine lakes.", "lat": 46.5874, "lon": 7.9605, "src": "photos/j-swiss.jpg", "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#20301F", "#2F3F44", "#EFF1F8", "#B5C5E0", "#7889AA"], "accent": "#20301F", "section": "journeys", "gallery": [{"src": "photos/j-swiss.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#20301F", "#2F3F44", "#EFF1F8", "#B5C5E0", "#7889AA"]}, {"src": "photos/j-swiss-2.jpg", "displayDate": "Oct 02, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#6087C5", "#3F5A77", "#444C4A", "#262F29", "#73767F"]}, {"src": "photos/j-swiss-3.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#445B65", "#181F0F", "#3B4C42", "#697A89", "#DAD5D3"]}, {"src": "photos/j-swiss-4.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#252B1A", "#4E5A50", "#6E7876", "#949BAD", "#DADAE3"]}, {"src": "photos/j-swiss-5.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#697D9E", "#80A0CC", "#1A160F", "#415573", "#CAD1E1"]}, {"src": "photos/j-swiss-6.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#0E1513", "#242B32", "#CCCCD1", "#90939A", "#54565B"]}, {"src": "photos/j-swiss-7.jpg", "displayDate": "Sep 29, 2025", "monthLabel": "Sep, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 400", "palette": ["#2D3B20", "#121813", "#3E4A47", "#D6DEE8", "#5B676B"]}, {"src": "photos/j-swiss-8.jpg", "displayDate": "Sep 30, 2025", "monthLabel": "Sep, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 400", "palette": ["#16261F", "#436825", "#2E453F", "#5F7578", "#F2F3F5"]}]}, {"id": "j-provence", "isHome": false, "place": "Provence", "country": "France", "displayDate": "Oct, 2025", "year": 2025, "caption": "Sun-washed stone villages, historic riverbanks, and Mediterranean evenings.", "lat": 43.9528, "lon": 4.8003, "src": "photos/j-provence.jpg", "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#113D5F", "#578DC2", "#93A9C2", "#476585", "#7F7A79"], "accent": "#113D5F", "section": "journeys", "gallery": [{"src": "photos/j-provence.jpg", "displayDate": "Oct 05, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#113D5F", "#578DC2", "#93A9C2", "#476585", "#7F7A79"]}, {"src": "photos/j-provence-2.jpg", "displayDate": "Oct 05, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#142B47", "#4C6884", "#667F98", "#090C10", "#555553"]}, {"src": "photos/j-provence-3.jpg", "displayDate": "Oct 06, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#3C4258", "#BAB1BC", "#BA979F", "#69708E", "#97839A"]}, {"src": "photos/j-provence-4.jpg", "displayDate": "Oct 04, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#657758", "#42583B", "#213B21", "#959C8C", "#D2DBDE"]}, {"src": "photos/j-provence-5.jpg", "displayDate": "Oct 06, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#243F64", "#7B95B0", "#8DA1B4", "#3F587C", "#6B86A7"]}, {"src": "photos/j-provence-6.jpg", "displayDate": "Oct 06, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#422B25", "#796057", "#466FB4", "#6C96C7", "#DAC7B9"]}]}, {"id": "j-wakayama", "isHome": false, "place": "Wakayama", "country": "Japan", "displayDate": "Apr, 2026", "year": 2026, "caption": "Sacred cedar trails, towering torii gates, and mountain shrines in blossom.", "lat": 33.6692, "lon": 135.8946, "src": "photos/j-wakayama.jpg", "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#3D2C27", "#B3C7D9", "#515855", "#9A4940", "#8F8782"], "accent": "#3D2C27", "section": "journeys", "gallery": [{"src": "photos/j-wakayama.jpg", "displayDate": "Apr 07, 2026", "monthLabel": "Apr, 2026", "lat": 33.6692, "lon": 135.8946, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#3D2C27", "#B3C7D9", "#515855", "#9A4940", "#8F8782"]}, {"src": "photos/j-wakayama-2.jpg", "displayDate": "Apr 07, 2026", "monthLabel": "Apr, 2026", "lat": 33.6681, "lon": 135.8961, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#84665E", "#31341B", "#11160A", "#BD888D", "#564F3F"]}, {"src": "photos/j-wakayama-3.jpg", "displayDate": "Apr 06, 2026", "monthLabel": "Apr, 2026", "lat": 33.8352, "lon": 135.6644, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 50", "palette": ["#4B514E", "#2A2D36", "#6D7162", "#999753", "#9B977D"]}, {"src": "photos/j-wakayama-4.jpg", "displayDate": "Apr 06, 2026", "monthLabel": "Apr, 2026", "lat": 33.8341, "lon": 135.6621, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 40", "palette": ["#1D1A16", "#423B2F", "#6F6256", "#987E78", "#C38E9C"]}, {"src": "photos/j-wakayama-5.jpg", "displayDate": "Apr 05, 2026", "monthLabel": "Apr, 2026", "lat": 33.7939, "lon": 135.5398, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 50", "palette": ["#625931", "#463F1F", "#8E8454", "#C4C0A5", "#2B2612"]}, {"src": "photos/j-wakayama-6.jpg", "displayDate": "Apr 05, 2026", "monthLabel": "Apr, 2026", "lat": 33.8123, "lon": 135.6113, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 64", "palette": ["#273337", "#5E6357", "#777970", "#474D44", "#9A988D"]}]}, {"id": "j-qinghai", "isHome": false, "place": "Qinghai Plateau", "country": "China", "displayDate": "Jun, 2026", "year": 2026, "caption": "Red-earth canyons, turquoise highland waters, and vast plateau horizons.", "lat": 36.103, "lon": 101.7797, "src": "photos/j-qinghai.jpg", "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#36708F", "#8B8888", "#28585B", "#A59795", "#717973"], "accent": "#36708F", "section": "journeys", "gallery": [{"src": "photos/j-qinghai.jpg", "displayDate": "Jun 18, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#36708F", "#8B8888", "#28585B", "#A59795", "#717973"]}, {"src": "photos/j-qinghai-2.jpg", "displayDate": "Jun 18, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#578ED3", "#4E553D", "#C1D1E7", "#20231C", "#8C7B72"]}, {"src": "photos/j-qinghai-3.jpg", "displayDate": "Jun 19, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/4.0", "iso": "ISO 100", "palette": ["#27380F", "#8DA4BD", "#608CBF", "#6B737B", "#B6C3D1"]}, {"src": "photos/j-qinghai-4.jpg", "displayDate": "Jun 18, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#7A99B3", "#668A9E", "#C5D0E2", "#94858F", "#8DB9E9"]}, {"src": "photos/j-qinghai-5.jpg", "displayDate": "Jun 18, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#8EC1E8", "#2C3422", "#788A9D", "#C8DAE5", "#5A5653"]}]}, {"id": "j-mongolia", "isHome": false, "place": "Inner Mongolia", "country": "China", "displayDate": "Jul, 2026", "year": 2026, "caption": "Endless rolling green grasslands beneath wide open summer clouds.", "lat": 41.1053, "lon": 112.6362, "src": "photos/j-mongolia.jpg", "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#6A6834", "#C6C9D4", "#9AB9E0", "#878B93", "#A5A7AE"], "accent": "#6A6834", "section": "journeys", "gallery": [{"src": "photos/j-mongolia.jpg", "displayDate": "Jul 25, 2026", "monthLabel": "Jul, 2026", "lat": 41.1053, "lon": 112.6362, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#6A6834", "#C6C9D4", "#9AB9E0", "#878B93", "#A5A7AE"]}, {"src": "photos/j-mongolia-2.jpg", "displayDate": "Jul 25, 2026", "monthLabel": "Jul, 2026", "lat": 41.1053, "lon": 112.6362, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#909062", "#B3C0D3", "#A6ACB7", "#6D6C4C", "#8F989E"]}, {"src": "photos/j-mongolia-3.jpg", "displayDate": "Jul 25, 2026", "monthLabel": "Jul, 2026", "lat": 41.1053, "lon": 112.6362, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#323B18", "#CEE1F6", "#E0E6EC", "#4E553A", "#B5C8DD"]}, {"src": "photos/j-mongolia-4.jpg", "displayDate": "Jul 25, 2026", "monthLabel": "Jul, 2026", "lat": 41.1053, "lon": 112.6362, "camera": "NIKON Z f", "aperture": "f/13.0", "iso": "ISO 400", "palette": ["#2D4649", "#728266", "#495D56", "#919783", "#C4C2C1"]}]}, {"id": "j-jeju", "isHome": false, "place": "Jeju Island", "country": "South Korea", "displayDate": "Oct, 2026", "year": 2026, "caption": "Volcanic coastlines, forest waterfalls, and breezy island cafés.", "lat": 33.2436, "lon": 126.5608, "src": "photos/j-jeju.jpg", "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#204B75", "#94B7E0", "#75B1EC", "#5D9EE1", "#141D27"], "accent": "#204B75", "section": "journeys", "gallery": [{"src": "photos/j-jeju.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#204B75", "#94B7E0", "#75B1EC", "#5D9EE1", "#141D27"]}, {"src": "photos/j-jeju-2.jpg", "displayDate": "Oct 05, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#81A9D4", "#6A9ED7", "#2E577C", "#283226", "#657279"]}, {"src": "photos/j-jeju-3.jpg", "displayDate": "Oct 05, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#6087AF", "#0F1116", "#656A72", "#3B3E45", "#928F8F"]}, {"src": "photos/j-jeju-4.jpg", "displayDate": "Oct 05, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/4.5", "iso": "ISO 100", "palette": ["#DEE0DF", "#BCB5A6", "#979274", "#746F48", "#452C22"]}, {"src": "photos/j-jeju-5.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#3D6F86", "#8B7D74", "#54839E", "#25576E", "#869AA9"]}, {"src": "photos/j-jeju-6.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#0D0E06", "#38532E", "#1C2A19", "#5E7965", "#9BB69D"]}, {"src": "photos/j-jeju-7.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#5F6B4F", "#878D73", "#90CAEF", "#141B17", "#384232"]}, {"src": "photos/j-jeju-8.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2309, "lon": 126.5157, "camera": "iPhone 18 Pro Max", "aperture": "f/1.6", "iso": "ISO 50", "palette": ["#384F6C", "#A3BCDB", "#6382A6", "#0F131B", "#D5E1EF"]}]}, {"id": "j-kyoto-aut", "isHome": false, "place": "Kyoto", "country": "Japan", "displayDate": "Dec, 2026", "year": 2026, "caption": "Fiery late-autumn maples framing quiet wooden sanctuaries and tatami rooms.", "lat": 35.001, "lon": 135.7799, "src": "photos/j-kyoto-aut.jpg", "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 100", "palette": ["#D5452D", "#422325", "#6C524B", "#9C4633", "#A38A74"], "accent": "#D5452D", "section": "journeys", "gallery": [{"src": "photos/j-kyoto-aut.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.001, "lon": 135.7799, "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 100", "palette": ["#D5452D", "#422325", "#6C524B", "#9C4633", "#A38A74"]}, {"src": "photos/j-kyoto-aut-2.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.0075, "lon": 135.7891, "camera": "iPhone 18 Pro Max", "aperture": "f/2.8", "iso": "ISO 400", "palette": ["#714940", "#381718", "#B22F25", "#AF6752", "#C1B1A6"]}, {"src": "photos/j-kyoto-aut-3.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.001, "lon": 135.7799, "camera": "NIKON Z f", "aperture": "f/4.5", "iso": "ISO 100", "palette": ["#0A0402", "#371A12", "#913B29", "#B67967", "#CBC6D4"]}, {"src": "photos/j-kyoto-aut-4.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.001, "lon": 135.7799, "camera": "NIKON Z f", "aperture": "f/4.5", "iso": "ISO 100", "palette": ["#C0C0C0", "#8E8E8E", "#A7A7A7", "#777777", "#545454"]}, {"src": "photos/j-kyoto-aut-5.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 34.9737, "lon": 135.7795, "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 200", "palette": ["#1F0903", "#4D2C16", "#716148", "#A6937C", "#CCC6BC"]}, {"src": "photos/j-kyoto-aut-6.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.001, "lon": 135.7799, "camera": "NIKON Z f", "aperture": "f/4.5", "iso": "ISO 100", "palette": ["#601F10", "#3A150C", "#8E391E", "#190A06", "#D0703E"]}, {"src": "photos/j-kyoto-aut-7.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 34.9789, "lon": 135.7784, "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 200", "palette": ["#80261D", "#381E23", "#965244", "#B38572", "#B0C4C9"]}, {"src": "photos/j-kyoto-aut-8.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.0008, "lon": 135.7799, "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 200", "palette": ["#6F4B2F", "#DFD5C4", "#CDC2AF", "#9B7A61", "#B7A28C"]}]}], "colors": [{"id": "c-scarlet", "tag": "C_CRI_1", "colorName": "Scarlet Lacquer", "colorFamily": "Crimson", "place": "Beijing", "caption": "Pure gloss vermilion catching soft courtyard light.", "uuid": "FD5E9C6A-661B-49FD-9231-17362AB43562", "section": "colors", "origWidth": 3024, "origHeight": 4032, "isoDate": "2024-05-25", "displayDate": "May 25, 2024", "year": 2024, "monthYear": "May 2024", "lat": 39.9926, "lon": 116.3385, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back dual camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 100", "src": "photos/c-scarlet.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#BD0C26", "#7D776E", "#504234", "#EA4459", "#A9ABA5"], "accent": "#BD0C26"}, {"id": "c-ginkgo", "tag": "C_AMB_1", "colorName": "Ginkgo Gold", "colorFamily": "Amber", "place": "Beijing", "caption": "Drenched in the luminous amber of November ginkgo leaves.", "uuid": "B015F61F-DB8B-4DD1-83B1-7499536AD186", "section": "colors", "origWidth": 4032, "origHeight": 6048, "isoDate": "2024-11-02", "displayDate": "Nov 02, 2024", "year": 2024, "monthYear": "November 2024", "lat": 39.9197, "lon": 116.3404, "camera": "NIKON Z f", "lens": "0.0 mm f/0.0", "aperture": "f/1.4", "iso": "ISO 100", "src": "photos/c-ginkgo.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#DCB139", "#9D7849", "#745631", "#2E261A", "#F0E5C7"], "accent": "#DCB139"}, {"id": "c-rapeseed", "tag": "C_GOL_2", "colorName": "Canola Sun", "colorFamily": "Yellow", "place": "Spring Field", "caption": "Standing amidst an endless sea of sunlit yellow blossoms.", "uuid": "C723B2BD-2366-4B04-855A-8B58E1B31581", "section": "colors", "origWidth": 6048, "origHeight": 4032, "isoDate": "2026-04-26", "displayDate": "Apr 26, 2026", "year": 2026, "monthYear": "April 2026", "lat": null, "lon": null, "camera": "NIKON Z f", "lens": "Viltrox AF 85mm f/2.0 Z", "aperture": "f/2.8", "iso": "ISO 100", "src": "photos/c-rapeseed.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#BABC3A", "#859733", "#3D4F26", "#657755", "#C1CAD6"], "accent": "#BABC3A"}, {"id": "c-bamboo", "tag": "C_EME_2", "colorName": "Arashiyama Jade", "colorFamily": "Emerald", "place": "Kyoto, Japan", "caption": "Towering bamboo stalks filtering light into tranquil green.", "uuid": "7DC9988E-55EC-474A-9F5E-233C3ED5F363", "section": "colors", "origWidth": 3936, "origHeight": 2624, "isoDate": "2024-04-06", "displayDate": "Apr 06, 2024", "year": 2024, "monthYear": "April 2024", "lat": null, "lon": null, "camera": "NIKON Z 6_2", "lens": "NIKKOR Z 24-70mm f/4 S", "aperture": "f/8.0", "iso": "ISO 800", "src": "photos/c-bamboo.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#2B3A28", "#1D251C", "#486939", "#11150F", "#ACC69B"], "accent": "#2B3A28"}, {"id": "c-meadow", "tag": "C_EME_3", "colorName": "Pastoral Red & Green", "colorFamily": "Contrast", "place": "Hokkaido, Japan", "caption": "A lone crimson barn anchored in a boundless emerald plain.", "uuid": "41BEFAC6-AC03-4E32-959F-569D973E6673", "section": "colors", "origWidth": 6048, "origHeight": 4032, "isoDate": "2025-06-04", "displayDate": "Jun 04, 2025", "year": 2025, "monthYear": "June 2025", "lat": null, "lon": null, "camera": "NIKON Z f", "lens": "NIKKOR Z 24-120mm f/4 S", "aperture": "f/5.6", "iso": "ISO 100", "src": "photos/c-meadow.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#365523", "#BCC8DB", "#C8D3E7", "#AEBDD2", "#526F3F"], "accent": "#365523"}, {"id": "c-skyline", "tag": "C_CER_1", "colorName": "Zenith Cerulean", "colorFamily": "Cerulean", "place": "Beijing", "caption": "Architectural geometry rising sharply into summer clouds.", "uuid": "FB7733F4-1DEC-4245-9830-67E367E0FC38", "section": "colors", "origWidth": 3024, "origHeight": 4032, "isoDate": "2024-06-14", "displayDate": "Jun 14, 2024", "year": 2024, "monthYear": "June 2024", "lat": 40.0499, "lon": 116.3166, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 64", "src": "photos/c-skyline.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#396E92", "#4F383E", "#787D8F", "#9FA5B5", "#E0DCDE"], "accent": "#396E92"}, {"id": "c-riviera", "tag": "C_COB_2", "colorName": "Riviera Cobalt", "colorFamily": "Cobalt", "place": "Antibes, France", "caption": "A single white sail drifting across Mediterranean blue.", "uuid": "7BC6FA19-1CDD-4DF3-BD1C-999BC308E8B2", "section": "colors", "origWidth": 4032, "origHeight": 6048, "isoDate": "2025-10-05", "displayDate": "Oct 05, 2025", "year": 2025, "monthYear": "October 2025", "lat": null, "lon": null, "camera": "NIKON Z f", "lens": "NIKKOR Z 24-120mm f/4 S", "aperture": "f/8.0", "iso": "ISO 100", "src": "photos/c-riviera.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#355172", "#82A5C9", "#708AAB", "#A7BCCC", "#3F2E1B"], "accent": "#355172"}, {"id": "c-bluehour", "tag": "J14_Qinghai_1", "colorName": "Twilight & Tungsten", "colorFamily": "Indigo", "place": "Qinghai", "caption": "Warm amber bedside glow set against deep plateau dusk.", "uuid": "FCA5C0FB-2731-4259-A831-62F2B0F9F2E6", "section": "colors", "origWidth": 4032, "origHeight": 3024, "isoDate": "2026-06-19", "displayDate": "Jun 19, 2026", "year": 2026, "monthYear": "June 2026", "lat": 35.8589, "lon": 101.9567, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 9mm f/2.8", "aperture": "f/2.8", "iso": "ISO 320", "src": "photos/c-bluehour.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#0270BA", "#0091E5", "#252522", "#D5BB7A", "#767F7D"], "accent": "#0270BA"}, {"id": "c-sakura", "tag": "C_COB_3", "colorName": "Blossom on Azure", "colorFamily": "Rose", "place": "Beijing", "caption": "Delicate spring petals suspended against cloudless sky.", "uuid": "E4285D6F-FCD5-4B4F-A215-9FF12CBAFA0A", "section": "colors", "origWidth": 3024, "origHeight": 4032, "isoDate": "2024-03-31", "displayDate": "Mar 31, 2024", "year": 2024, "monthYear": "March 2024", "lat": 39.967, "lon": 116.3539, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back triple camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 64", "src": "photos/c-sakura.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#5479A7", "#5981B3", "#541D23", "#774C59", "#DC73A4"], "accent": "#5479A7"}], "stories": [{"id": "s-2019", "tag": "S2019_1", "chapter": "2019 · The First Autumn", "place": "Where It Began", "caption": "The season our paths crossed and everything felt bright.", "uuid": "96478B2C-DBB3-4777-92E3-6753940971F1", "section": "stories", "origWidth": 4224, "origHeight": 5632, "isoDate": "2019-09-14", "displayDate": "Sep 14, 2019", "year": 2019, "monthYear": "September 2019", "lat": null, "lon": null, "camera": "EML-AL00", "lens": "", "aperture": "f/2.0", "iso": "ISO 80", "src": "photos/s-2019.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#18253F", "#23B095", "#5C5A58", "#413D37", "#C7A496"], "accent": "#18253F"}, {"id": "s-2020", "tag": "S2020_1", "chapter": "2020 · Winter Wishes", "place": "Beijing", "caption": "A small blue cake, warm smiles, and our first new year.", "uuid": "D171E0FC-8B96-4997-93A1-60AF3DA648E3", "section": "stories", "origWidth": 3024, "origHeight": 4032, "isoDate": "2020-01-04", "displayDate": "Jan 04, 2020", "year": 2020, "monthYear": "January 2020", "lat": 39.9922, "lon": 116.3336, "camera": "iPhone 11", "lens": "iPhone 11 back dual wide camera 4.25mm f/1.8", "aperture": "f/1.8", "iso": "ISO 125", "src": "photos/s-2020.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#A4A08E", "#978068", "#CBC8BF", "#19181D", "#5E4C43"], "accent": "#A4A08E"}, {"id": "s-2021", "tag": "S2021_2", "chapter": "2021 · Playful Frames", "place": "Studio Portrait", "caption": "Vintage silhouettes and effortless laughter between takes.", "uuid": "BCA6D27B-293D-443F-B529-3442D5F3E8EE", "section": "stories", "origWidth": 4312, "origHeight": 3744, "isoDate": "2021-03-20", "displayDate": "Mar 20, 2021", "year": 2021, "monthYear": "March 2021", "lat": null, "lon": null, "camera": "Canon EOS 5D Mark II", "lens": "EF50mm f/1.8 STM", "aperture": "f/4.5", "iso": "ISO 400", "src": "photos/s-2021.jpg", "webWidth": 2000, "webHeight": 1737, "aspect": 1.1514, "palette": ["#CBAF9B", "#F2DECE", "#E1C6B4", "#1D282D", "#9C796C"], "accent": "#CBAF9B"}, {"id": "s-2022", "tag": "S2022_2", "chapter": "2022 · Crimson Theatre", "place": "Studio Portrait", "caption": "Stepping into a storybook stage dressed in velvet red.", "uuid": "A71B3F9B-BCC5-472B-9091-01C3757E2356", "section": "stories", "origWidth": 4000, "origHeight": 6000, "isoDate": "2022-11-01", "displayDate": "Nov 01, 2022", "year": 2022, "monthYear": "November 2022", "lat": null, "lon": null, "camera": "Canon EOS 5D Mark IV", "lens": "Canon EF 24-105mm f/4L IS II USM", "aperture": "f/6.3", "iso": "ISO 125", "src": "photos/s-2022.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#6E2320", "#3E1815", "#978B81", "#925549", "#5A6661"], "accent": "#6E2320"}, {"id": "s-2023-grad", "tag": "S2023_3", "chapter": "2023 · Tsinghua Road", "place": "Beijing", "caption": "Purple graduation gowns beneath the sign of Tsinghua Lu.", "uuid": "7FF208EE-13C2-4E53-80E2-FC7AB8552386", "section": "stories", "origWidth": 6336, "origHeight": 9504, "isoDate": "2023-06-03", "displayDate": "Jun 03, 2023", "year": 2023, "monthYear": "June 2023", "lat": null, "lon": null, "camera": "ILCE-7RM4A", "lens": "FE 24-70mm F2.8 GM II", "aperture": "f/2.8", "iso": "ISO 100", "src": "photos/s-2023-grad.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#393059", "#776D94", "#586B4C", "#A9A397", "#D8D4D5"], "accent": "#393059"}, {"id": "s-2023-close", "tag": "S2023_1", "chapter": "2023 · Quiet Closeness", "place": "Studio Portrait", "caption": "An unhurried moment caught in soft natural light.", "uuid": "33DB31CD-663D-4874-B47A-B6B62C02F43F", "section": "stories", "origWidth": 4285, "origHeight": 6428, "isoDate": "2023-07-21", "displayDate": "Jul 21, 2023", "year": 2023, "monthYear": "July 2023", "lat": null, "lon": null, "camera": "", "lens": "", "aperture": "", "iso": "", "src": "photos/s-2023-close.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#C6BEA8", "#272120", "#CED9D6", "#AA9B84", "#705D4E"], "accent": "#C6BEA8"}, {"id": "s-2024-denim", "tag": "S2024_2", "chapter": "2024 · Denim & Scarlet", "place": "Studio Portrait", "caption": "Bold colors, matching indigo, and pure joyful energy.", "uuid": "8647F029-E4D7-4C23-A0E5-8E5BB8652EF6", "section": "stories", "origWidth": 8018, "origHeight": 5345, "isoDate": "2024-03-30", "displayDate": "Mar 30, 2024", "year": 2024, "monthYear": "March 2024", "lat": null, "lon": null, "camera": "NIKON D850", "lens": "Nikon AF-S NIKKOR 24-70mm f/2.8E ED VR", "aperture": "f/6.3", "iso": "ISO 100", "src": "photos/s-2024-denim.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#AE0628", "#8C0315", "#394A76", "#211723", "#D8A89A"], "accent": "#AE0628"}, {"id": "s-2024-kyoto", "tag": "STRV_4", "chapter": "2024 · Beneath the Sakura", "place": "Kyoto, Japan", "caption": "Morning sunlight filtering through Kyoto cherry blossoms.", "uuid": "2F001134-14C7-43AA-832A-C75021FB597F", "section": "stories", "origWidth": 4032, "origHeight": 3024, "isoDate": "2024-04-05", "displayDate": "Apr 05, 2024", "year": 2024, "monthYear": "April 2024", "lat": 35.0001, "lon": 135.787, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back dual wide camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 80", "src": "photos/s-2024-kyoto.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#BEB19E", "#8D8374", "#F7FBFB", "#3D4550", "#DEE1D8"], "accent": "#BEB19E"}, {"id": "s-2024-bondi", "tag": "STRV_2", "chapter": "2024 · Edge of the Pacific", "place": "Bondi Beach, Australia", "caption": "Ocean breeze and coastal cliffs half a world away.", "uuid": "CE9F20E1-CEE5-4EAC-B1E3-41BA0F4AE85A", "section": "stories", "origWidth": 4032, "origHeight": 6048, "isoDate": "2024-09-29", "displayDate": "Sep 29, 2024", "year": 2024, "monthYear": "September 2024", "lat": -33.8913, "lon": 151.2739, "camera": "NIKON Z f", "lens": "NIKKOR Z 24-120mm f/4 S", "aperture": "f/8.0", "iso": "ISO 400", "src": "photos/s-2024-bondi.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#8B886E", "#DFE7EF", "#A3ABAC", "#BACBD2", "#47433A"], "accent": "#8B886E"}, {"id": "s-2025-dusk", "tag": "S2025_2", "chapter": "2025 · Twilight Horizon", "place": "Studio Portrait", "caption": "Warm coats, gentle smiles, looking forward together.", "uuid": "83F230E7-E082-4149-B07A-F3ADDEE1E9F6", "section": "stories", "origWidth": 6720, "origHeight": 4480, "isoDate": "2025-12-27", "displayDate": "Dec 27, 2025", "year": 2025, "monthYear": "December 2025", "lat": null, "lon": null, "camera": "Canon EOS 5D Mark IV", "lens": "Canon EF 24-105mm f/4L IS II USM", "aperture": "f/5.6", "iso": "ISO 500", "src": "photos/s-2025-dusk.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#674D55", "#393846", "#D4A999", "#A97A6B", "#181617"], "accent": "#674D55"}, {"id": "s-2026-meadow", "tag": "HERO_3", "chapter": "2026 · Sunlit Meadow", "place": "Wedding Portrait", "caption": "Hand in hand across green hills on our wedding shoot.", "uuid": "677B8339-1044-4E59-92BA-6CEF87018C6E", "section": "stories", "origWidth": 5472, "origHeight": 3648, "isoDate": "2026-10-11", "displayDate": "Oct 11, 2026", "year": 2026, "monthYear": "October 2026", "lat": null, "lon": null, "camera": "Canon EOS R6", "lens": "Canon EF 24-70mm f/2.8L II USM", "aperture": "f/4.0", "iso": "ISO 200", "src": "photos/s-2026-meadow.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#728843", "#1F2F14", "#A59A81", "#C8BDB5", "#EEEDEC"], "accent": "#728843"}, {"id": "s-2026-gold", "tag": "HERO_4", "chapter": "2026 · Golden Chapter", "place": "Wedding Portrait", "caption": "Radiant amber light marking the start of our forever.", "uuid": "5ADD2989-8B98-418C-9662-D6F0A3F7DCE1", "section": "stories", "origWidth": 5472, "origHeight": 3648, "isoDate": "2026-09-20", "displayDate": "Sep 20, 2026", "year": 2026, "monthYear": "September 2026", "lat": null, "lon": null, "camera": "Canon EOS R6", "lens": "Sigma 85mm F1.4 DG HSM | A (Canon EF)", "aperture": "f/2.0", "iso": "ISO 200", "src": "photos/s-2026-gold.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#EA9317", "#D87A13", "#E4D5D0", "#A96330", "#171617"], "accent": "#EA9317"}]};
+    const DATA = {"hero": [{"id": "hero-wedding", "tag": "HERO_NEW", "title": "LOVE & FRIENDSHIP", "subtitle": "Haoxin & Yimeng · 2019 to NOW", "place": "Wedding Portrait", "caption": "From our first summer in 2019 to forever.", "uuid": "019FB64D-8365-4512-8DBF-87A07876C3B4", "section": "hero", "origWidth": 5472, "origHeight": 3648, "isoDate": "2026-10-11", "displayDate": "Oct 11, 2026", "year": 2026, "monthYear": "October 2026", "lat": null, "lon": null, "camera": "Canon EOS R6", "lens": "Canon EF 70-200mm f/2.8L IS II USM", "aperture": "f/3.2", "iso": "ISO 200", "src": "photos/hero-wedding.jpg", "webWidth": 2600, "webHeight": 1733, "aspect": 1.5003, "palette": ["#8BA3CE", "#182D4C", "#42638C", "#D5C4DA", "#141D2D"], "accent": "#42638C", "origFilename": "a50e6038ap628cf49942df8b66819b3b.jpg"}], "journeys": [{"id": "j-beijing", "isHome": true, "place": "Beijing", "country": "Home", "displayDate": "2022–Now", "year": 2022, "caption": "Place we call home for now.", "lat": 39.9042, "lon": 116.4074, "src": "photos/j-beijing.jpg", "camera": "NIKON Z 6_2", "aperture": "f/11.0", "iso": "ISO 100", "palette": ["#1F130D", "#442117", "#070606", "#694942", "#8D979B"], "accent": "#1F130D", "section": "journeys", "gallery": [{"src": "photos/j-beijing.jpg", "displayDate": "Jun 21, 2023", "monthLabel": "Jun, 2023", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z 6_2", "aperture": "f/11.0", "iso": "ISO 100", "palette": ["#1F130D", "#442117", "#070606", "#694942", "#8D979B"]}, {"src": "photos/j-beijing-2.jpg", "displayDate": "Oct 26, 2025", "monthLabel": "Oct, 2025", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z f", "aperture": "f/2.8", "iso": "ISO 400", "palette": ["#5F647E", "#3C3D48", "#C4904D", "#88694A", "#AF9E80"]}, {"src": "photos/j-beijing-3.jpg", "displayDate": "Nov 16, 2024", "monthLabel": "Nov, 2024", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z f", "aperture": "f/2.8", "iso": "ISO 100", "palette": ["#524536", "#81653B", "#342A1C", "#AE916A", "#DCC1A3"]}, {"src": "photos/j-beijing-4.jpg", "displayDate": "Oct 28, 2023", "monthLabel": "Oct, 2023", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z 6_2", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#CEAA32", "#8A7645", "#575238", "#A89786", "#2A2C1B"]}, {"src": "photos/j-beijing-5.jpg", "displayDate": "Apr 18, 2025", "monthLabel": "Apr, 2025", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z f", "aperture": "f/5.0", "iso": "ISO 400", "palette": ["#101B08", "#2A371B", "#4D573F", "#DAD9DE", "#888B82"]}, {"src": "photos/j-beijing-6.jpg", "displayDate": "May 10, 2026", "monthLabel": "May, 2026", "lat": 39.9042, "lon": 116.4074, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#578ED5", "#71ADEB", "#282221", "#707B81", "#A9C7DF"]}, {"src": "photos/j-beijing-7.jpg", "displayDate": "Jan 05, 2025", "monthLabel": "Jan, 2025", "lat": 39.9398, "lon": 116.3798, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#C8CACA", "#E0E1E1", "#2E2F30", "#ADAFAF", "#6E6F70"]}, {"src": "photos/j-beijing-8.jpg", "displayDate": "Nov 15, 2026", "monthLabel": "Nov, 2026", "lat": 40.0529, "lon": 116.1057, "camera": "iPhone 18 Pro Max", "aperture": "f/2.8", "iso": "ISO 100", "palette": ["#E09F30", "#B27726", "#3E2220", "#191720", "#774D3D"]}]}, {"id": "j-dali", "isHome": false, "place": "Dali, Yunnan", "country": "China", "displayDate": "May, 2023", "year": 2023, "caption": "Slow lake winds, ancient pagodas, and mountain light across western Yunnan.", "lat": 25.7735, "lon": 100.15, "src": "photos/j-dali.jpg", "camera": "iPhone 14 Pro", "aperture": "f/2.2", "iso": "ISO 40", "palette": ["#4A504D", "#707B80", "#262928", "#9DA5A4", "#CBCDC4"], "accent": "#4A504D", "section": "journeys", "gallery": [{"src": "photos/j-dali.jpg", "displayDate": "May 01, 2023", "monthLabel": "May, 2023", "lat": 25.7735, "lon": 100.15, "camera": "iPhone 14 Pro", "aperture": "f/2.2", "iso": "ISO 40", "palette": ["#4A504D", "#707B80", "#262928", "#9DA5A4", "#CBCDC4"]}, {"src": "photos/j-dali-2.jpg", "displayDate": "May 01, 2023", "monthLabel": "May, 2023", "lat": 25.822, "lon": 100.1505, "camera": "iPhone 14 Pro", "aperture": "f/2.2", "iso": "ISO 50", "palette": ["#577CA5", "#93A6B6", "#2E3440", "#44536B", "#CCD4D6"]}, {"src": "photos/j-dali-3.jpg", "displayDate": "May 01, 2023", "monthLabel": "May, 2023", "lat": 25.8541, "lon": 100.1374, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#927550", "#C8AE7E", "#6B7F92", "#97A4AE", "#453F3A"]}, {"src": "photos/j-dali-4.jpg", "displayDate": "Apr 30, 2023", "monthLabel": "Apr, 2023", "lat": 25.6456, "lon": 100.1438, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 64", "palette": ["#47493B", "#64654E", "#868165", "#262829", "#A9AAA1"]}, {"src": "photos/j-dali-5.jpg", "displayDate": "Apr 29, 2023", "monthLabel": "Apr, 2023", "lat": 25.7081, "lon": 100.1444, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#242F0E", "#7D94A8", "#6F899D", "#50483B", "#84745F"]}, {"src": "photos/j-dali-6.jpg", "displayDate": "Apr 29, 2023", "monthLabel": "Apr, 2023", "lat": 25.709, "lon": 100.1495, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#113D6D", "#09294F", "#15260F", "#4F7AA3", "#5D5149"]}]}, {"id": "j-tokyo", "isHome": false, "place": "Tokyo", "country": "Japan", "displayDate": "Oct, 2023", "year": 2023, "caption": "Electric twilight skylines, quiet palace bridges, and vibrant city streets.", "lat": 35.6608, "lon": 139.7287, "src": "photos/j-tokyo.jpg", "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 125", "palette": ["#A8B1BE", "#E6D8CC", "#858A90", "#606269", "#2F3940"], "accent": "#A8B1BE", "section": "journeys", "gallery": [{"src": "photos/j-tokyo.jpg", "displayDate": "Oct 06, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 125", "palette": ["#A8B1BE", "#E6D8CC", "#858A90", "#606269", "#2F3940"]}, {"src": "photos/j-tokyo-2.jpg", "displayDate": "Oct 02, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/4.0", "iso": "ISO 100", "palette": ["#4B4B4E", "#6E7074", "#2D2C2B", "#8998A6", "#D1D0CF"]}, {"src": "photos/j-tokyo-3.jpg", "displayDate": "Oct 02, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/4.0", "iso": "ISO 100", "palette": ["#C6C9D4", "#A7AFBE", "#4E4E48", "#807C70", "#242622"]}, {"src": "photos/j-tokyo-4.jpg", "displayDate": "Oct 05, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#464748", "#717172", "#2E2E2B", "#171511", "#D4DBE2"]}, {"src": "photos/j-tokyo-5.jpg", "displayDate": "Oct 02, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/7.1", "iso": "ISO 100", "palette": ["#473931", "#2A292B", "#090909", "#8A6040", "#EEC67C"]}, {"src": "photos/j-tokyo-6.jpg", "displayDate": "Oct 02, 2023", "monthLabel": "Oct, 2023", "lat": 35.6608, "lon": 139.7287, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#09171E", "#060C11", "#2B2F2D", "#5C5850", "#90999A"]}]}, {"id": "j-osaka", "isHome": false, "place": "Osaka & Kansai", "country": "Japan", "displayDate": "Apr, 2024", "year": 2024, "caption": "Springtime castles, cherry blossom paths, and timeless temple gardens.", "lat": 34.6853, "lon": 135.5318, "src": "photos/j-osaka.jpg", "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#4A481F", "#2A2A12", "#655C39", "#A0AABE", "#A8936B"], "accent": "#4A481F", "section": "journeys", "gallery": [{"src": "photos/j-osaka.jpg", "displayDate": "Apr 06, 2024", "monthLabel": "Apr, 2024", "lat": 34.6853, "lon": 135.5318, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#4A481F", "#2A2A12", "#655C39", "#A0AABE", "#A8936B"]}, {"src": "photos/j-osaka-2.jpg", "displayDate": "Apr 06, 2024", "monthLabel": "Apr, 2024", "lat": 34.6853, "lon": 135.5318, "camera": "NIKON Z 6_2", "aperture": "f/1.8", "iso": "ISO 400", "palette": ["#080603", "#201910", "#4B3928", "#8A6F62", "#C5B5B1"]}, {"src": "photos/j-osaka-3.jpg", "displayDate": "Apr 07, 2024", "monthLabel": "Apr, 2024", "lat": 34.8888, "lon": 135.8135, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#454134", "#2C231A", "#A4C2E1", "#615C5A", "#81807B"]}, {"src": "photos/j-osaka-4.jpg", "displayDate": "Apr 06, 2024", "monthLabel": "Apr, 2024", "lat": 34.6853, "lon": 135.5318, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 800", "palette": ["#242F24", "#161B14", "#354B2E", "#62894E", "#C4D6B8"]}, {"src": "photos/j-osaka-5.jpg", "displayDate": "Apr 05, 2024", "monthLabel": "Apr, 2024", "lat": 34.9931, "lon": 135.7837, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 800", "palette": ["#1A1F10", "#414529", "#6E6D3F", "#8D8A86", "#D2D2DC"]}, {"src": "photos/j-osaka-6.jpg", "displayDate": "Apr 08, 2024", "monthLabel": "Apr, 2024", "lat": 34.6853, "lon": 135.5318, "camera": "NIKON Z 6_2", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#796E72", "#C3C8D4", "#B0B5C4", "#4E4643", "#95919A"]}]}, {"id": "j-datong", "isHome": false, "place": "Datong, Shanxi", "country": "China", "displayDate": "Jun, 2024", "year": 2024, "caption": "Centuries of carved timber pagodas, glazed dragons, and northern skies.", "lat": 40.0856, "lon": 113.3027, "src": "photos/j-datong.jpg", "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 50", "palette": ["#6F6B67", "#97958E", "#444346", "#B7B3AB", "#DDD7C9"], "accent": "#6F6B67", "section": "journeys", "gallery": [{"src": "photos/j-datong.jpg", "displayDate": "Jun 09, 2024", "monthLabel": "Jun, 2024", "lat": 40.1113, "lon": 113.1306, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 50", "palette": ["#6F6B67", "#97958E", "#444346", "#B7B3AB", "#DDD7C9"]}, {"src": "photos/j-datong-2.jpg", "displayDate": "Jun 09, 2024", "monthLabel": "Jun, 2024", "lat": 39.6618, "lon": 113.716, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#A5917A", "#827160", "#C5B196", "#554B3C", "#221C14"]}, {"src": "photos/j-datong-3.jpg", "displayDate": "Jun 08, 2024", "monthLabel": "Jun, 2024", "lat": 40.0856, "lon": 113.3032, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 125", "palette": ["#4A84BC", "#0E1119", "#61482B", "#CC9637", "#8AADCA"]}, {"src": "photos/j-datong-4.jpg", "displayDate": "Jun 08, 2024", "monthLabel": "Jun, 2024", "lat": 40.0856, "lon": 113.3027, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 640", "palette": ["#004FE7", "#0049DF", "#B9A88C", "#39393E", "#174EC1"]}]}, {"id": "j-sydney", "isHome": false, "place": "Sydney", "country": "Australia", "displayDate": "Sep, 2024", "year": 2024, "caption": "Harbour sails, sandstone sea cliffs, and golden southern-hemisphere sunrises.", "lat": -33.8569, "lon": 151.2153, "src": "photos/j-sydney.jpg", "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#4A5969", "#618CB6", "#8FA4BE", "#2D3338", "#C1C5CC"], "accent": "#4A5969", "section": "journeys", "gallery": [{"src": "photos/j-sydney.jpg", "displayDate": "Sep 30, 2024", "monthLabel": "Sep, 2024", "lat": -33.8569, "lon": 151.2153, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#4A5969", "#618CB6", "#8FA4BE", "#2D3338", "#C1C5CC"]}, {"src": "photos/j-sydney-2.jpg", "displayDate": "Oct 01, 2024", "monthLabel": "Oct, 2024", "lat": -33.8569, "lon": 151.2153, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#0F5782", "#7AB0D6", "#353F33", "#666A6A", "#B3B0AC"]}, {"src": "photos/j-sydney-3.jpg", "displayDate": "Oct 01, 2024", "monthLabel": "Oct, 2024", "lat": -33.8569, "lon": 151.2153, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#85B0DD", "#A5BFDD", "#494A45", "#C5D1E3", "#7D8892"]}, {"src": "photos/j-sydney-4.jpg", "displayDate": "Sep 30, 2024", "monthLabel": "Sep, 2024", "lat": -33.8649, "lon": 151.2173, "camera": "NIKON Z f", "aperture": "f/18.0", "iso": "ISO 100", "palette": ["#A6A6A6", "#C8C8C8", "#191919", "#585858", "#7C7C7C"]}, {"src": "photos/j-sydney-5.jpg", "displayDate": "Oct 01, 2024", "monthLabel": "Oct, 2024", "lat": -33.8569, "lon": 151.2153, "camera": "NIKON Z f", "aperture": "f/4.0", "iso": "ISO 100", "palette": ["#1D2C3D", "#3B4551", "#B5A89C", "#7A7777", "#0A131B"]}, {"src": "photos/j-sydney-6.jpg", "displayDate": "Sep 30, 2024", "monthLabel": "Sep, 2024", "lat": -33.8732, "lon": 151.2061, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#8A8A8A", "#D0D0D0", "#A3A3A3", "#1E1E1E", "#525252"]}]}, {"id": "j-whitsundays", "isHome": false, "place": "Whitsundays", "country": "Australia", "displayDate": "Oct, 2024", "year": 2024, "caption": "Crystal turquoise coves, white coral sandbars, and reef-side days at sea.", "lat": -19.7452, "lon": 149.1828, "src": "photos/j-whitsundays.jpg", "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#094B6E", "#295E8E", "#6196CB", "#376EAB", "#9DC0DE"], "accent": "#094B6E", "section": "journeys", "gallery": [{"src": "photos/j-whitsundays.jpg", "displayDate": "Oct 03, 2024", "monthLabel": "Oct, 2024", "lat": -19.7452, "lon": 149.1828, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#094B6E", "#295E8E", "#6196CB", "#376EAB", "#9DC0DE"]}, {"src": "photos/j-whitsundays-2.jpg", "displayDate": "Oct 04, 2024", "monthLabel": "Oct, 2024", "lat": -20.1951, "lon": 148.9438, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#1C788A", "#4086C7", "#313324", "#646251", "#94BADF"]}, {"src": "photos/j-whitsundays-3.jpg", "displayDate": "Oct 03, 2024", "monthLabel": "Oct, 2024", "lat": -19.7449, "lon": 149.1827, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 100", "palette": ["#6FA1D8", "#B2CCDF", "#212C41", "#AD9B7F", "#527192"]}, {"src": "photos/j-whitsundays-4.jpg", "displayDate": "Oct 04, 2024", "monthLabel": "Oct, 2024", "lat": -20.246, "lon": 149.0201, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 80", "palette": ["#3A3F1F", "#50759C", "#7CA0B8", "#56A4A9", "#A9C0D1"]}]}, {"id": "j-hokkaido", "isHome": false, "place": "Hokkaido", "country": "Japan", "displayDate": "Jun, 2025", "year": 2025, "caption": "Fresh northern greenery, glacial blue ponds, and unhurried early summer days.", "lat": 43.4748, "lon": 142.6388, "src": "photos/j-hokkaido.jpg", "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#D3E1EF", "#3A423F", "#9AABB2", "#191F1D", "#646F68"], "accent": "#D3E1EF", "section": "journeys", "gallery": [{"src": "photos/j-hokkaido.jpg", "displayDate": "Jun 01, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#D3E1EF", "#3A423F", "#9AABB2", "#191F1D", "#646F68"]}, {"src": "photos/j-hokkaido-2.jpg", "displayDate": "Jun 01, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#99C9ED", "#619BD2", "#597270", "#8393A0", "#345433"]}, {"src": "photos/j-hokkaido-3.jpg", "displayDate": "Jun 02, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#4E4F30", "#EBEDF1", "#D7DFE5", "#BCC7D0", "#999B97"]}, {"src": "photos/j-hokkaido-4.jpg", "displayDate": "Jun 01, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#B1C4EE", "#253816", "#4A5946", "#6D7882", "#667D3D"]}, {"src": "photos/j-hokkaido-5.jpg", "displayDate": "Jun 02, 2025", "monthLabel": "Jun, 2025", "lat": 43.4748, "lon": 142.6388, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#345D26", "#213B1A", "#557552", "#3D4F47", "#829B9E"]}]}, {"id": "j-swiss", "isHome": false, "place": "Swiss Alps", "country": "Switzerland", "displayDate": "Oct, 2025", "year": 2025, "caption": "High snow-dusted peaks, emerald valleys, and mirror-still alpine lakes.", "lat": 46.5874, "lon": 7.9605, "src": "photos/j-swiss.jpg", "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#20301F", "#2F3F44", "#EFF1F8", "#B5C5E0", "#7889AA"], "accent": "#20301F", "section": "journeys", "gallery": [{"src": "photos/j-swiss.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#20301F", "#2F3F44", "#EFF1F8", "#B5C5E0", "#7889AA"]}, {"src": "photos/j-swiss-2.jpg", "displayDate": "Oct 02, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#6087C5", "#3F5A77", "#444C4A", "#262F29", "#73767F"]}, {"src": "photos/j-swiss-3.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#445B65", "#181F0F", "#3B4C42", "#697A89", "#DAD5D3"]}, {"src": "photos/j-swiss-4.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#252B1A", "#4E5A50", "#6E7876", "#949BAD", "#DADAE3"]}, {"src": "photos/j-swiss-5.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#697D9E", "#80A0CC", "#1A160F", "#415573", "#CAD1E1"]}, {"src": "photos/j-swiss-6.jpg", "displayDate": "Oct 01, 2025", "monthLabel": "Oct, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#0E1513", "#242B32", "#CCCCD1", "#90939A", "#54565B"]}, {"src": "photos/j-swiss-7.jpg", "displayDate": "Sep 29, 2025", "monthLabel": "Sep, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 400", "palette": ["#2D3B20", "#121813", "#3E4A47", "#D6DEE8", "#5B676B"]}, {"src": "photos/j-swiss-8.jpg", "displayDate": "Sep 30, 2025", "monthLabel": "Sep, 2025", "lat": 46.5874, "lon": 7.9605, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 400", "palette": ["#16261F", "#436825", "#2E453F", "#5F7578", "#F2F3F5"]}]}, {"id": "j-provence", "isHome": false, "place": "Provence", "country": "France", "displayDate": "Oct, 2025", "year": 2025, "caption": "Sun-washed stone villages, historic riverbanks, and Mediterranean evenings.", "lat": 43.9528, "lon": 4.8003, "src": "photos/j-provence.jpg", "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#113D5F", "#578DC2", "#93A9C2", "#476585", "#7F7A79"], "accent": "#113D5F", "section": "journeys", "gallery": [{"src": "photos/j-provence.jpg", "displayDate": "Oct 05, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#113D5F", "#578DC2", "#93A9C2", "#476585", "#7F7A79"]}, {"src": "photos/j-provence-2.jpg", "displayDate": "Oct 05, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#142B47", "#4C6884", "#667F98", "#090C10", "#555553"]}, {"src": "photos/j-provence-3.jpg", "displayDate": "Oct 06, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#3C4258", "#BAB1BC", "#BA979F", "#69708E", "#97839A"]}, {"src": "photos/j-provence-4.jpg", "displayDate": "Oct 04, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#657758", "#42583B", "#213B21", "#959C8C", "#D2DBDE"]}, {"src": "photos/j-provence-5.jpg", "displayDate": "Oct 06, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#243F64", "#7B95B0", "#8DA1B4", "#3F587C", "#6B86A7"]}, {"src": "photos/j-provence-6.jpg", "displayDate": "Oct 06, 2025", "monthLabel": "Oct, 2025", "lat": 43.9528, "lon": 4.8003, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#422B25", "#796057", "#466FB4", "#6C96C7", "#DAC7B9"]}]}, {"id": "j-wakayama", "isHome": false, "place": "Wakayama", "country": "Japan", "displayDate": "Apr, 2026", "year": 2026, "caption": "Sacred cedar trails, towering torii gates, and mountain shrines in blossom.", "lat": 33.6692, "lon": 135.8946, "src": "photos/j-wakayama.jpg", "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#3D2C27", "#B3C7D9", "#515855", "#9A4940", "#8F8782"], "accent": "#3D2C27", "section": "journeys", "gallery": [{"src": "photos/j-wakayama.jpg", "displayDate": "Apr 07, 2026", "monthLabel": "Apr, 2026", "lat": 33.6692, "lon": 135.8946, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#3D2C27", "#B3C7D9", "#515855", "#9A4940", "#8F8782"]}, {"src": "photos/j-wakayama-2.jpg", "displayDate": "Apr 07, 2026", "monthLabel": "Apr, 2026", "lat": 33.6681, "lon": 135.8961, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 32", "palette": ["#84665E", "#31341B", "#11160A", "#BD888D", "#564F3F"]}, {"src": "photos/j-wakayama-3.jpg", "displayDate": "Apr 06, 2026", "monthLabel": "Apr, 2026", "lat": 33.8352, "lon": 135.6644, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 50", "palette": ["#4B514E", "#2A2D36", "#6D7162", "#999753", "#9B977D"]}, {"src": "photos/j-wakayama-4.jpg", "displayDate": "Apr 06, 2026", "monthLabel": "Apr, 2026", "lat": 33.8341, "lon": 135.6621, "camera": "iPhone 14 Pro", "aperture": "f/2.8", "iso": "ISO 40", "palette": ["#1D1A16", "#423B2F", "#6F6256", "#987E78", "#C38E9C"]}, {"src": "photos/j-wakayama-5.jpg", "displayDate": "Apr 05, 2026", "monthLabel": "Apr, 2026", "lat": 33.7939, "lon": 135.5398, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 50", "palette": ["#625931", "#463F1F", "#8E8454", "#C4C0A5", "#2B2612"]}, {"src": "photos/j-wakayama-6.jpg", "displayDate": "Apr 05, 2026", "monthLabel": "Apr, 2026", "lat": 33.8123, "lon": 135.6113, "camera": "iPhone 14 Pro", "aperture": "f/1.8", "iso": "ISO 64", "palette": ["#273337", "#5E6357", "#777970", "#474D44", "#9A988D"]}]}, {"id": "j-qinghai", "isHome": false, "place": "Qinghai Plateau", "country": "China", "displayDate": "Jun, 2026", "year": 2026, "caption": "Red-earth canyons, turquoise highland waters, and vast plateau horizons.", "lat": 36.103, "lon": 101.7797, "src": "photos/j-qinghai.jpg", "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#36708F", "#8B8888", "#28585B", "#A59795", "#717973"], "accent": "#36708F", "section": "journeys", "gallery": [{"src": "photos/j-qinghai.jpg", "displayDate": "Jun 18, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/8.0", "iso": "ISO 100", "palette": ["#36708F", "#8B8888", "#28585B", "#A59795", "#717973"]}, {"src": "photos/j-qinghai-2.jpg", "displayDate": "Jun 18, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#578ED3", "#4E553D", "#C1D1E7", "#20231C", "#8C7B72"]}, {"src": "photos/j-qinghai-3.jpg", "displayDate": "Jun 19, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/4.0", "iso": "ISO 100", "palette": ["#27380F", "#8DA4BD", "#608CBF", "#6B737B", "#B6C3D1"]}, {"src": "photos/j-qinghai-4.jpg", "displayDate": "Jun 18, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#7A99B3", "#668A9E", "#C5D0E2", "#94858F", "#8DB9E9"]}, {"src": "photos/j-qinghai-5.jpg", "displayDate": "Jun 18, 2026", "monthLabel": "Jun, 2026", "lat": 36.103, "lon": 101.7797, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#8EC1E8", "#2C3422", "#788A9D", "#C8DAE5", "#5A5653"]}]}, {"id": "j-mongolia", "isHome": false, "place": "Inner Mongolia", "country": "China", "displayDate": "Jul, 2026", "year": 2026, "caption": "Endless rolling green grasslands beneath wide open summer clouds.", "lat": 41.1053, "lon": 112.6362, "src": "photos/j-mongolia.jpg", "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#6A6834", "#C6C9D4", "#9AB9E0", "#878B93", "#A5A7AE"], "accent": "#6A6834", "section": "journeys", "gallery": [{"src": "photos/j-mongolia.jpg", "displayDate": "Jul 25, 2026", "monthLabel": "Jul, 2026", "lat": 41.1053, "lon": 112.6362, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#6A6834", "#C6C9D4", "#9AB9E0", "#878B93", "#A5A7AE"]}, {"src": "photos/j-mongolia-2.jpg", "displayDate": "Jul 25, 2026", "monthLabel": "Jul, 2026", "lat": 41.1053, "lon": 112.6362, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#909062", "#B3C0D3", "#A6ACB7", "#6D6C4C", "#8F989E"]}, {"src": "photos/j-mongolia-3.jpg", "displayDate": "Jul 25, 2026", "monthLabel": "Jul, 2026", "lat": 41.1053, "lon": 112.6362, "camera": "NIKON Z f", "aperture": "f/6.3", "iso": "ISO 100", "palette": ["#323B18", "#CEE1F6", "#E0E6EC", "#4E553A", "#B5C8DD"]}, {"src": "photos/j-mongolia-4.jpg", "displayDate": "Jul 25, 2026", "monthLabel": "Jul, 2026", "lat": 41.1053, "lon": 112.6362, "camera": "NIKON Z f", "aperture": "f/13.0", "iso": "ISO 400", "palette": ["#2D4649", "#728266", "#495D56", "#919783", "#C4C2C1"]}]}, {"id": "j-jeju", "isHome": false, "place": "Jeju Island", "country": "South Korea", "displayDate": "Oct, 2026", "year": 2026, "caption": "Volcanic coastlines, forest waterfalls, and breezy island cafés.", "lat": 33.2436, "lon": 126.5608, "src": "photos/j-jeju.jpg", "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#204B75", "#94B7E0", "#75B1EC", "#5D9EE1", "#141D27"], "accent": "#204B75", "section": "journeys", "gallery": [{"src": "photos/j-jeju.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#204B75", "#94B7E0", "#75B1EC", "#5D9EE1", "#141D27"]}, {"src": "photos/j-jeju-2.jpg", "displayDate": "Oct 05, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#81A9D4", "#6A9ED7", "#2E577C", "#283226", "#657279"]}, {"src": "photos/j-jeju-3.jpg", "displayDate": "Oct 05, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#6087AF", "#0F1116", "#656A72", "#3B3E45", "#928F8F"]}, {"src": "photos/j-jeju-4.jpg", "displayDate": "Oct 05, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/4.5", "iso": "ISO 100", "palette": ["#DEE0DF", "#BCB5A6", "#979274", "#746F48", "#452C22"]}, {"src": "photos/j-jeju-5.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#3D6F86", "#8B7D74", "#54839E", "#25576E", "#869AA9"]}, {"src": "photos/j-jeju-6.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#0D0E06", "#38532E", "#1C2A19", "#5E7965", "#9BB69D"]}, {"src": "photos/j-jeju-7.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2436, "lon": 126.5608, "camera": "NIKON Z f", "aperture": "f/5.6", "iso": "ISO 100", "palette": ["#5F6B4F", "#878D73", "#90CAEF", "#141B17", "#384232"]}, {"src": "photos/j-jeju-8.jpg", "displayDate": "Oct 06, 2026", "monthLabel": "Oct, 2026", "lat": 33.2309, "lon": 126.5157, "camera": "iPhone 18 Pro Max", "aperture": "f/1.6", "iso": "ISO 50", "palette": ["#384F6C", "#A3BCDB", "#6382A6", "#0F131B", "#D5E1EF"]}]}, {"id": "j-kyoto-aut", "isHome": false, "place": "Kyoto", "country": "Japan", "displayDate": "Dec, 2026", "year": 2026, "caption": "Fiery late-autumn maples framing quiet wooden sanctuaries and tatami rooms.", "lat": 35.001, "lon": 135.7799, "src": "photos/j-kyoto-aut.jpg", "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 100", "palette": ["#D5452D", "#422325", "#6C524B", "#9C4633", "#A38A74"], "accent": "#D5452D", "section": "journeys", "gallery": [{"src": "photos/j-kyoto-aut.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.001, "lon": 135.7799, "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 100", "palette": ["#D5452D", "#422325", "#6C524B", "#9C4633", "#A38A74"]}, {"src": "photos/j-kyoto-aut-2.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.0075, "lon": 135.7891, "camera": "iPhone 18 Pro Max", "aperture": "f/2.8", "iso": "ISO 400", "palette": ["#714940", "#381718", "#B22F25", "#AF6752", "#C1B1A6"]}, {"src": "photos/j-kyoto-aut-3.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.001, "lon": 135.7799, "camera": "NIKON Z f", "aperture": "f/4.5", "iso": "ISO 100", "palette": ["#0A0402", "#371A12", "#913B29", "#B67967", "#CBC6D4"]}, {"src": "photos/j-kyoto-aut-4.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.001, "lon": 135.7799, "camera": "NIKON Z f", "aperture": "f/4.5", "iso": "ISO 100", "palette": ["#C0C0C0", "#8E8E8E", "#A7A7A7", "#777777", "#545454"]}, {"src": "photos/j-kyoto-aut-5.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 34.9737, "lon": 135.7795, "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 200", "palette": ["#1F0903", "#4D2C16", "#716148", "#A6937C", "#CCC6BC"]}, {"src": "photos/j-kyoto-aut-6.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.001, "lon": 135.7799, "camera": "NIKON Z f", "aperture": "f/4.5", "iso": "ISO 100", "palette": ["#601F10", "#3A150C", "#8E391E", "#190A06", "#D0703E"]}, {"src": "photos/j-kyoto-aut-7.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 34.9789, "lon": 135.7784, "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 200", "palette": ["#80261D", "#381E23", "#965244", "#B38572", "#B0C4C9"]}, {"src": "photos/j-kyoto-aut-8.jpg", "displayDate": "Dec 05, 2026", "monthLabel": "Dec, 2026", "lat": 35.0008, "lon": 135.7799, "camera": "iPhone 18 Pro Max", "aperture": "f/1.8", "iso": "ISO 200", "palette": ["#6F4B2F", "#DFD5C4", "#CDC2AF", "#9B7A61", "#B7A28C"]}]}], "colors": [], "stories": [{"id": "s-2019", "tag": "S2019_1", "chapter": "2019 · The First Autumn", "place": "Where It Began", "caption": "The season our paths crossed and everything felt bright.", "uuid": "96478B2C-DBB3-4777-92E3-6753940971F1", "section": "stories", "origWidth": 4224, "origHeight": 5632, "isoDate": "2019-09-14", "displayDate": "Sep 14, 2019", "year": 2019, "monthYear": "September 2019", "lat": null, "lon": null, "camera": "EML-AL00", "lens": "", "aperture": "f/2.0", "iso": "ISO 80", "src": "photos/s-2019.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#18253F", "#23B095", "#5C5A58", "#413D37", "#C7A496"], "accent": "#18253F"}, {"id": "s-2020", "tag": "S2020_1", "chapter": "2020 · Winter Wishes", "place": "Beijing", "caption": "A small blue cake, warm smiles, and our first new year.", "uuid": "D171E0FC-8B96-4997-93A1-60AF3DA648E3", "section": "stories", "origWidth": 3024, "origHeight": 4032, "isoDate": "2020-01-04", "displayDate": "Jan 04, 2020", "year": 2020, "monthYear": "January 2020", "lat": 39.9922, "lon": 116.3336, "camera": "iPhone 11", "lens": "iPhone 11 back dual wide camera 4.25mm f/1.8", "aperture": "f/1.8", "iso": "ISO 125", "src": "photos/s-2020.jpg", "webWidth": 1500, "webHeight": 2000, "aspect": 0.75, "palette": ["#A4A08E", "#978068", "#CBC8BF", "#19181D", "#5E4C43"], "accent": "#A4A08E"}, {"id": "s-2021", "tag": "S2021_2", "chapter": "2021 · Playful Frames", "place": "Studio Portrait", "caption": "Vintage silhouettes and effortless laughter between takes.", "uuid": "BCA6D27B-293D-443F-B529-3442D5F3E8EE", "section": "stories", "origWidth": 4312, "origHeight": 3744, "isoDate": "2021-03-20", "displayDate": "Mar 20, 2021", "year": 2021, "monthYear": "March 2021", "lat": null, "lon": null, "camera": "Canon EOS 5D Mark II", "lens": "EF50mm f/1.8 STM", "aperture": "f/4.5", "iso": "ISO 400", "src": "photos/s-2021.jpg", "webWidth": 2000, "webHeight": 1737, "aspect": 1.1514, "palette": ["#CBAF9B", "#F2DECE", "#E1C6B4", "#1D282D", "#9C796C"], "accent": "#CBAF9B"}, {"id": "s-2022", "tag": "S2022_2", "chapter": "2022 · Crimson Theatre", "place": "Studio Portrait", "caption": "Stepping into a storybook stage dressed in velvet red.", "uuid": "A71B3F9B-BCC5-472B-9091-01C3757E2356", "section": "stories", "origWidth": 4000, "origHeight": 6000, "isoDate": "2022-11-01", "displayDate": "Nov 01, 2022", "year": 2022, "monthYear": "November 2022", "lat": null, "lon": null, "camera": "Canon EOS 5D Mark IV", "lens": "Canon EF 24-105mm f/4L IS II USM", "aperture": "f/6.3", "iso": "ISO 125", "src": "photos/s-2022.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#6E2320", "#3E1815", "#978B81", "#925549", "#5A6661"], "accent": "#6E2320"}, {"id": "s-2023-grad", "tag": "S2023_3", "chapter": "2023 · Tsinghua Road", "place": "Beijing", "caption": "Purple graduation gowns beneath the sign of Tsinghua Lu.", "uuid": "7FF208EE-13C2-4E53-80E2-FC7AB8552386", "section": "stories", "origWidth": 6336, "origHeight": 9504, "isoDate": "2023-06-03", "displayDate": "Jun 03, 2023", "year": 2023, "monthYear": "June 2023", "lat": null, "lon": null, "camera": "ILCE-7RM4A", "lens": "FE 24-70mm F2.8 GM II", "aperture": "f/2.8", "iso": "ISO 100", "src": "photos/s-2023-grad.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#393059", "#776D94", "#586B4C", "#A9A397", "#D8D4D5"], "accent": "#393059"}, {"id": "s-2023-close", "tag": "S2023_1", "chapter": "2023 · Quiet Closeness", "place": "Studio Portrait", "caption": "An unhurried moment caught in soft natural light.", "uuid": "33DB31CD-663D-4874-B47A-B6B62C02F43F", "section": "stories", "origWidth": 4285, "origHeight": 6428, "isoDate": "2023-07-21", "displayDate": "Jul 21, 2023", "year": 2023, "monthYear": "July 2023", "lat": null, "lon": null, "camera": "", "lens": "", "aperture": "", "iso": "", "src": "photos/s-2023-close.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#C6BEA8", "#272120", "#CED9D6", "#AA9B84", "#705D4E"], "accent": "#C6BEA8"}, {"id": "s-2024-denim", "tag": "S2024_2", "chapter": "2024 · Denim & Scarlet", "place": "Studio Portrait", "caption": "Bold colors, matching indigo, and pure joyful energy.", "uuid": "8647F029-E4D7-4C23-A0E5-8E5BB8652EF6", "section": "stories", "origWidth": 8018, "origHeight": 5345, "isoDate": "2024-03-30", "displayDate": "Mar 30, 2024", "year": 2024, "monthYear": "March 2024", "lat": null, "lon": null, "camera": "NIKON D850", "lens": "Nikon AF-S NIKKOR 24-70mm f/2.8E ED VR", "aperture": "f/6.3", "iso": "ISO 100", "src": "photos/s-2024-denim.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#AE0628", "#8C0315", "#394A76", "#211723", "#D8A89A"], "accent": "#AE0628"}, {"id": "s-2024-kyoto", "tag": "STRV_4", "chapter": "2024 · Beneath the Sakura", "place": "Kyoto, Japan", "caption": "Morning sunlight filtering through Kyoto cherry blossoms.", "uuid": "2F001134-14C7-43AA-832A-C75021FB597F", "section": "stories", "origWidth": 4032, "origHeight": 3024, "isoDate": "2024-04-05", "displayDate": "Apr 05, 2024", "year": 2024, "monthYear": "April 2024", "lat": 35.0001, "lon": 135.787, "camera": "iPhone 14 Pro", "lens": "iPhone 14 Pro back dual wide camera 6.86mm f/1.78", "aperture": "f/1.8", "iso": "ISO 80", "src": "photos/s-2024-kyoto.jpg", "webWidth": 2000, "webHeight": 1500, "aspect": 1.3333, "palette": ["#BEB19E", "#8D8374", "#F7FBFB", "#3D4550", "#DEE1D8"], "accent": "#BEB19E"}, {"id": "s-2024-bondi", "tag": "STRV_2", "chapter": "2024 · Edge of the Pacific", "place": "Bondi Beach, Australia", "caption": "Ocean breeze and coastal cliffs half a world away.", "uuid": "CE9F20E1-CEE5-4EAC-B1E3-41BA0F4AE85A", "section": "stories", "origWidth": 4032, "origHeight": 6048, "isoDate": "2024-09-29", "displayDate": "Sep 29, 2024", "year": 2024, "monthYear": "September 2024", "lat": -33.8913, "lon": 151.2739, "camera": "NIKON Z f", "lens": "NIKKOR Z 24-120mm f/4 S", "aperture": "f/8.0", "iso": "ISO 400", "src": "photos/s-2024-bondi.jpg", "webWidth": 1333, "webHeight": 2000, "aspect": 0.6665, "palette": ["#8B886E", "#DFE7EF", "#A3ABAC", "#BACBD2", "#47433A"], "accent": "#8B886E"}, {"id": "s-2025-dusk", "tag": "S2025_2", "chapter": "2025 · Twilight Horizon", "place": "Studio Portrait", "caption": "Warm coats, gentle smiles, looking forward together.", "uuid": "83F230E7-E082-4149-B07A-F3ADDEE1E9F6", "section": "stories", "origWidth": 6720, "origHeight": 4480, "isoDate": "2025-12-27", "displayDate": "Dec 27, 2025", "year": 2025, "monthYear": "December 2025", "lat": null, "lon": null, "camera": "Canon EOS 5D Mark IV", "lens": "Canon EF 24-105mm f/4L IS II USM", "aperture": "f/5.6", "iso": "ISO 500", "src": "photos/s-2025-dusk.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#674D55", "#393846", "#D4A999", "#A97A6B", "#181617"], "accent": "#674D55"}, {"id": "s-2026-meadow", "tag": "HERO_3", "chapter": "2026 · Sunlit Meadow", "place": "Wedding Portrait", "caption": "Hand in hand across green hills on our wedding shoot.", "uuid": "677B8339-1044-4E59-92BA-6CEF87018C6E", "section": "stories", "origWidth": 5472, "origHeight": 3648, "isoDate": "2026-10-11", "displayDate": "Oct 11, 2026", "year": 2026, "monthYear": "October 2026", "lat": null, "lon": null, "camera": "Canon EOS R6", "lens": "Canon EF 24-70mm f/2.8L II USM", "aperture": "f/4.0", "iso": "ISO 200", "src": "photos/s-2026-meadow.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#728843", "#1F2F14", "#A59A81", "#C8BDB5", "#EEEDEC"], "accent": "#728843"}, {"id": "s-2026-gold", "tag": "HERO_4", "chapter": "2026 · Golden Chapter", "place": "Wedding Portrait", "caption": "Radiant amber light marking the start of our forever.", "uuid": "5ADD2989-8B98-418C-9662-D6F0A3F7DCE1", "section": "stories", "origWidth": 5472, "origHeight": 3648, "isoDate": "2026-09-20", "displayDate": "Sep 20, 2026", "year": 2026, "monthYear": "September 2026", "lat": null, "lon": null, "camera": "Canon EOS R6", "lens": "Sigma 85mm F1.4 DG HSM | A (Canon EF)", "aperture": "f/2.0", "iso": "ISO 200", "src": "photos/s-2026-gold.jpg", "webWidth": 2000, "webHeight": 1333, "aspect": 1.5004, "palette": ["#EA9317", "#D87A13", "#E4D5D0", "#A96330", "#171617"], "accent": "#EA9317"}]};
+    DATA.colors = window.COLOR_DB || [];
 
     const allPhotos = [
       ...DATA.journeys,
@@ -2538,63 +2814,140 @@
 
     // ===== 3. Render Colors =====
     function renderColors() {
-      const bar = document.getElementById('colors-bar');
-      const grid = document.getElementById('colors-grid');
+      const db = (window.COLOR_DB && window.COLOR_DB.length) ? window.COLOR_DB : DATA.colors;
+      const ribbon = document.getElementById('spectrum-ribbon');
       const ambient = document.getElementById('colors-ambient');
+      const stage = document.getElementById('ci-stage');
+      const ciImg = document.getElementById('ci-img');
+      const ciPigment = document.getElementById('ci-pigment-card');
+      const ciFamily = document.getElementById('ci-family');
+      const ciHexBtn = document.getElementById('ci-hex-btn');
+      const ciName = document.getElementById('ci-name');
+      const ciCaption = document.getElementById('ci-caption');
+      const ciPalette = document.getElementById('ci-palette');
+      const ciSpecs = document.getElementById('ci-specs');
+      const ciOpenLb = document.getElementById('ci-open-lb');
+      const activeDot = document.getElementById('spectrum-active-dot');
+      const activeLbl = document.getElementById('spectrum-active-label');
+      const counter = document.getElementById('spectrum-counter');
+      const prevBtn = document.getElementById('spectrum-prev');
+      const nextBtn = document.getElementById('spectrum-next');
 
-      bar.innerHTML = DATA.colors.map((c, idx) => `
-        <button class="spectrum-chip ${idx === 0 ? 'active' : ''}" data-accent="${c.accent}" data-id="${c.id}">
-          <span class="spectrum-swatch" style="background:${c.accent}"></span>
-          <span>${c.colorName}</span>
+      let activeIdx = 0;
+      let isScrubbing = false;
+
+      ribbon.innerHTML = db.map((c, idx) => `
+        <button class="spectrum-bar ${idx === 0 ? 'active' : ''}"
+                role="option"
+                aria-selected="${idx === 0 ? 'true' : 'false'}"
+                aria-label="${c.colorName} (${c.primaryHex})"
+                data-idx="${idx}"
+                style="background:${c.primaryHex}">
+          <span class="spectrum-bar-tip">${c.colorName} &middot; ${c.primaryHex}</span>
+          <span class="spectrum-bar-dot"></span>
         </button>
       `).join('');
 
-      bar.querySelectorAll('.spectrum-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          bar.querySelectorAll('.spectrum-chip').forEach(b => b.classList.remove('active'));
-          chip.classList.add('active');
-          ambient.style.setProperty('--ambient-color', chip.dataset.accent);
-          const target = document.getElementById('color-' + chip.dataset.id);
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const bars = Array.from(ribbon.querySelectorAll('.spectrum-bar'));
+
+      function selectColor(idx, animate = true) {
+        activeIdx = (idx + db.length) % db.length;
+        const c = db[activeIdx];
+
+        bars.forEach((b, i) => {
+          const on = i === activeIdx;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
-      });
 
-      grid.innerHTML = DATA.colors.map(c => `
-        <article class="color-card reveal" id="color-${c.id}" data-id="${c.id}" data-accent="${c.accent}">
-          <div class="color-img-wrap">
-            <img src="${c.src}" alt="${c.colorName}" loading="lazy" />
-          </div>
-          <div class="color-body">
-            <div class="color-header">
-              <h3 class="color-name">${c.colorName}</h3>
-              <span class="color-family">${c.colorFamily}</span>
-            </div>
-            <p class="color-caption">${c.caption}</p>
-            <div class="palette-strip">
-              ${c.palette.map(hex => `
-                <button class="swatch-pill" style="background:${hex}" data-hex="${hex}" title="Copy ${hex}">
-                  <span class="swatch-hex">${hex}</span>
-                </button>
-              `).join('')}
-            </div>
-            <div class="color-meta">
-              <span>${c.place}</span>
-              <span>${c.displayDate}</span>
-            </div>
-          </div>
-        </article>
-      `).join('');
+        ambient.style.setProperty('--ambient-color', c.primaryHex);
+        stage.style.setProperty('--ambient-color', c.primaryHex);
+        activeDot.style.background = c.primaryHex;
+        activeLbl.textContent = `${c.colorName} · ${c.primaryHex} · Hue ${Math.round(c.hue)}°`;
+        counter.textContent = `${activeIdx + 1} / ${db.length}`;
 
-      grid.querySelectorAll('.color-card').forEach(card => {
-        card.addEventListener('mouseenter', () => {
-          ambient.style.setProperty('--ambient-color', card.dataset.accent);
+        if (animate && ciImg.getAttribute('src') !== c.src) {
+          ciImg.classList.add('fading');
+          const preload = new Image();
+          preload.onload = () => {
+            ciImg.src = c.src;
+            ciImg.alt = c.colorName;
+            requestAnimationFrame(() => ciImg.classList.remove('fading'));
+          };
+          preload.onerror = () => {
+            ciImg.src = c.src;
+            ciImg.alt = c.colorName;
+            ciImg.classList.remove('fading');
+          };
+          preload.src = c.src;
+        } else {
+          ciImg.src = c.src;
+          ciImg.alt = c.colorName;
+        }
+
+        ciPigment.style.background = `linear-gradient(135deg, ${c.primaryHex} 0%, ${c.palette[1] || c.primaryHex} 100%)`;
+        ciFamily.textContent = c.colorFamily;
+        ciHexBtn.textContent = c.primaryHex;
+        ciHexBtn.onclick = e => copyHex(c.primaryHex, e);
+        ciName.textContent = c.colorName;
+        ciCaption.textContent = c.caption;
+
+        ciPalette.innerHTML = c.palette.map(hex => `
+          <button class="swatch-pill" style="background:${hex}" data-hex="${hex}" title="Copy ${hex}">
+            <span class="swatch-hex">${hex}</span>
+          </button>
+        `).join('');
+        ciPalette.querySelectorAll('.swatch-pill').forEach(sw => {
+          sw.addEventListener('click', e => copyHex(sw.dataset.hex, e));
         });
-        card.addEventListener('click', () => openLightbox(card.dataset.id));
+
+        const specs = [
+          ['Location', c.place],
+          ['Date', c.displayDate],
+        ];
+        if (c.camera) specs.push(['Camera', c.camera]);
+        if (c.aperture || c.iso) specs.push(['Exposure', [c.aperture, c.iso].filter(Boolean).join(' · ')]);
+        ciSpecs.innerHTML = specs.map(([k, v]) => `
+          <div class="ci-spec-row">
+            <span class="ci-spec-k">${k}</span>
+            <span class="ci-spec-v">${v}</span>
+          </div>
+        `).join('');
+
+        stage.onclick = () => openLightbox(c.id);
+        ciOpenLb.onclick = () => openLightbox(c.id);
+      }
+
+      function idxFromClientX(clientX) {
+        const rect = ribbon.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(0.9999, (clientX - rect.left) / rect.width));
+        return Math.floor(ratio * db.length);
+      }
+
+      bars.forEach(bar => {
+        bar.addEventListener('click', () => selectColor(parseInt(bar.dataset.idx, 10), true));
       });
 
-      grid.querySelectorAll('.swatch-pill').forEach(sw => {
-        sw.addEventListener('click', e => copyHex(sw.dataset.hex, e));
+      // Smooth pointer scrub across the spectrum ribbon
+      ribbon.addEventListener('pointerdown', e => {
+        if (window.innerWidth <= 680) return;
+        isScrubbing = true;
+        ribbon.setPointerCapture(e.pointerId);
+        selectColor(idxFromClientX(e.clientX), false);
       });
+      ribbon.addEventListener('pointermove', e => {
+        if (!isScrubbing) return;
+        const idx = idxFromClientX(e.clientX);
+        if (idx !== activeIdx) selectColor(idx, false);
+      });
+      ribbon.addEventListener('pointerup', () => { isScrubbing = false; });
+      ribbon.addEventListener('pointercancel', () => { isScrubbing = false; });
+
+      prevBtn.addEventListener('click', () => selectColor(activeIdx - 1, true));
+      nextBtn.addEventListener('click', () => selectColor(activeIdx + 1, true));
+
+      // Initialize on first color
+      selectColor(0, false);
     }
 
     // ===== 4. Render Stories =====
