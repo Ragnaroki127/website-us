@@ -49,33 +49,33 @@
       "lon": 116.4074,
       "src": "photos/j-beijing.jpg",
       "camera": "NIKON Z 6_2",
-      "aperture": "f/11.0",
+      "aperture": "f/22.0",
       "iso": "ISO 100",
       "palette": [
-        "#1F130D",
-        "#442117",
-        "#070606",
-        "#694942",
-        "#8D979B"
+        "#331F0E",
+        "#0C0706",
+        "#6A381A",
+        "#936A4E",
+        "#C2BFBC"
       ],
-      "accent": "#1F130D",
+      "accent": "#331F0E",
       "section": "journeys",
       "gallery": [
         {
           "src": "photos/j-beijing.jpg",
           "displayDate": "Jun 21, 2023",
           "monthLabel": "Jun, 2023",
-          "lat": 39.9042,
-          "lon": 116.4074,
+          "lat": 40.0482,
+          "lon": 116.4185,
           "camera": "NIKON Z 6_2",
-          "aperture": "f/11.0",
+          "aperture": "f/22.0",
           "iso": "ISO 100",
           "palette": [
-            "#1F130D",
-            "#442117",
-            "#070606",
-            "#694942",
-            "#8D979B"
+            "#331F0E",
+            "#0C0706",
+            "#6A381A",
+            "#936A4E",
+            "#C2BFBC"
           ]
         },
         {
